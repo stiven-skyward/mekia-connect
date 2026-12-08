@@ -1,0 +1,3 @@
+[mcp_servers.mekia]
+command = "mekia"
+args = ["mcp", "--compact"]

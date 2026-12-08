@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "com.metakronlabs/mekia",
+  "description": "Local-first MCP gateway (-82.7% schema overhead), 42,890+ compiler-verified bilingual Living Library (ES/EN), local Qwen 4 RAG, 11-language Polyglot Shield, outbound DLP Proxy, and Multi-IDE Collective Brain for Claude Code, Codex, Cursor, and Antigravity.",
+  "version": "1.4.0a1",
+  "websiteUrl": "https://metakronlabs.com",
+  "repository": {
+    "url": "https://github.com/stiven-skyward/mekia-connect",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "mekia-connect",
+      "version": "1.4.0a1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.metakronlabs.com/mcp?mode=compact"
+    }
+  ]
+}

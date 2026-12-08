@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mekia": {
+      "command": "mekia",
+      "args": ["mcp", "--compact"]
+    }
+  }
+}

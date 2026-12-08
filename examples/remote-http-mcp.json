@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mekia": {
+      "type": "http",
+      "url": "https://api.metakronlabs.com/mcp?mode=compact",
+      "headers": {
+        "Authorization": "Bearer YOUR_MEKIA_API_KEY"
+      }
+    }
+  }
+}
