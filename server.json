@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.metakronlabs/mekia",
-  "title": "MEKIA Connect",
-  "description": "Compact MCP gateway (-82.7% overhead), 42,890+ verified Living Library (ES/EN), and AI coding shield",
+  "title": "MEKIA Connect & Studio",
+  "description": "MEKIA Studio (BYOK + local Qwen 4), compact MCP (-82.7%), 42K+ RAG Living Library & 11L shield",
   "version": "1.4.0",
   "websiteUrl": "https://metakronlabs.com",
   "repository": {

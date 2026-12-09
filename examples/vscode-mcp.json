@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "mekia": {
+      "type": "stdio",
+      "command": "mekia",
+      "args": ["mcp", "--compact"]
+    }
+  }
+}
