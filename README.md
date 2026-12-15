@@ -28,7 +28,8 @@ curl -fsSL https://api.metakronlabs.com/connect/install.sh | bash
 
 ### Opción B — Motor Local Completo (`$0` siempre) + MEKIA Studio GUI
 ```bash
-pip install --upgrade mekia-connect && mekia up
+pip install --upgrade mekia-connect
+mekia up
 mekia studio
 ```
 - `mekia up` realiza login (si falta), auto-diagnóstico de hardware y de los 8 IDEs, activa MCP Compacto (`-79.6%`), inicia el Hub local en `127.0.0.1:8788` y verifica la conexión en vivo.
