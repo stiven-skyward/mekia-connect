@@ -10,7 +10,8 @@
       },
       "models": {
         "mekia-qwen-4-local": {
-          "name": "MEKIA Qwen 4 Local ($0)",
+          "name": "MEKIA Qwen 4 Uncensored Local ($0)",
+          "tool_call": true,
           "limit": {
             "context": 131072,
             "output": 8192
@@ -18,6 +19,7 @@
         },
         "mekia-local-auto": {
           "name": "MEKIA Local Auto (Brain-First + Qwen 4)",
+          "tool_call": true,
           "limit": {
             "context": 131072,
             "output": 8192
