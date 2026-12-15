@@ -1,0 +1,94 @@
+# MEKIA Connect & MEKIA Studio (`mekia-connect` v1.4)
+
+> **Language / Idioma:** [Español](https://github.com/stiven-skyward/mekia-connect/blob/main/README.md) · **English**
+
+Sovereign local-first AI infrastructure and **MEKIA Studio** (local & web agentic GUI) for **Windows, macOS, and Linux**: pick **`mekia-qwen-4-local` (`$0`)** directly as a local model in **OpenCode, Claude Code, Codex, Cursor, Windsurf, VS Code, Hermes, and Antigravity**, orchestrate local (`$0`) and your own Cloud API keys (**BYOK**) with independent roles (**Orchestrator**, **Executor**, **Reviewer**), **automatic Live Web Search escalation** for current facts, **strict RAG over the Bilingual Living Library (`42,890+` verified ES ↔ EN entries)**, **native Windows + Linux x86_64 CPU/CUDA binaries with C11 Anti-CJK sampler**, **Compact MCP Mode (`-82.7%`)**, **11-Language Polyglot Shield**, and **DLP Proxy**.
+
+- **Official Website:** https://metakronlabs.com
+- **MEKIA Studio (Web + Local Hub Bridge) & Dashboard:** https://metakronlabs.com/app#studio
+- **Full Bilingual Documentation (ES ↔ EN):** https://metakronlabs.com/docs
+- **Public Alpha API (AWS + Cloudflare):** https://api.metakronlabs.com
+- **PyPI Package:** https://pypi.org/project/mekia-connect/
+
+---
+
+## 1-Command Installation & Setup
+
+### Option A — Zero-Python 1-Command Auto-Connector (8 IDEs)
+Auto-detects and connects **OpenCode, Claude Code, Cursor, Codex, Antigravity, Windsurf, VS Code, and Hermes** with `.mekia.bak` backups:
+
+```powershell
+# Windows (PowerShell 5.1 / 7+ — copy your 1-click -Code command from metakronlabs.com/app)
+irm https://api.metakronlabs.com/connect/install.ps1 | iex
+```
+```bash
+# macOS / Linux / WSL
+curl -fsSL https://api.metakronlabs.com/connect/install.sh | bash
+```
+
+### Option B — Full Local Engine (`$0` Forever) + `mekia-qwen-4-local` + MEKIA Studio GUI
+```bash
+pip install --upgrade mekia-connect && mekia up
+mekia local-model       # View local endpoints & guide for all 8 editors
+mekia studio            # Launch MEKIA Studio GUI at http://127.0.0.1:8788/
+```
+- `mekia up` handles everything automatically: login (if needed), hardware & 8-IDE detection, `mekia-qwen-4-local` registration, Compact MCP (`-82.7%`), and local Hub startup on `127.0.0.1:8788`.
+- `mekia studio` opens **MEKIA Studio** in your browser connected to the local Hub.
+
+---
+
+## Core Capabilities in v1.4
+
+### 1. Selectable Local Model `mekia-qwen-4-local` (`$0`) in Any Editor
+Choose **`mekia-qwen-4-local`** (local Qwen 4 at `$0`) directly inside your favorite editor through local **OpenAI (`/v1/chat/completions`, `/v1/models`)**, **OpenAI Responses (`/v1/responses`)**, **Anthropic (`/v1/messages`, `/v1/messages/count_tokens`)**, and Ollama (`/api/tags`) APIs:
+- **OpenCode:** auto-registered by `mekia up` → open `/models` and pick **`MEKIA Qwen 4 Local ($0)`** (`mekia-local/mekia-qwen-4-local`), or run `mekia use opencode`.
+- **Claude Code:** run **`mekia use claude`** (or `mekia local-model enable claude` to persist in `~/.claude/settings.json`, reversible with `disable`).
+- **ChatGPT Codex CLI:** profile auto-registered in `~/.codex/config.toml` → run **`codex --profile mekia-local`** or `mekia use codex`.
+- **Cursor / Windsurf / VS Code (Copilot BYOK, Cline, Continue):** `Base URL: http://127.0.0.1:8788/v1` · `API Key: mekia-local` · `Model: mekia-qwen-4-local` (auto-registered in Continue.dev when present).
+- **Hermes Agent:** auto-configured in `~/.hermes/mekia-provider.yaml` with `default: mekia-qwen-4-local`.
+- **Google Antigravity:** auto-installed `mekia-qwen-4-local` skill + MCP `mekia_consult(model="mekia-qwen-4-local")`.
+- Ships **native Windows (`.exe` + `mekia_cuda.dll`) and Linux x86_64 (`bin/mekia` + `libmekia_cuda.so` supporting `sm_61..sm_89` including 2 GB VRAM NVIDIA GPUs in hybrid mode)**, C11 **Anti-CJK (`ban_cjk`)** sampler, and Adaptive Governor (`0 MB VRAM` at idle).
+
+### 2. MEKIA Studio (Local GUI `127.0.0.1:8788` + Web `metakronlabs.com/app#studio`)
+Monochrome agentic workbench with **18 native tools** (workspace explorer, live `update_steps` checklist, downloadable Markdown artifacts, per-edit Atomic Snapshot/Undo, SSE command approval, `delegate_to_executor`, `request_review`, and `web_search`):
+- **Multi-Role Orchestration (`Model Roles`):**
+  - **Orchestrator:** auto-promoted to your Cloud BYOK model when a key is connected (or local Qwen 4 when offline).
+  - **Executor:** **Local Qwen 4 (`$0`)** by default (switchable to Cloud for *Cloud-Only* mode).
+  - **Reviewer:** **11-Language Polyglot Shield + Local (`$0`)** by default.
+  - 1-click presets: **Hybrid**, **100% Local**, **Cloud-Only**, and **Custom**.
+- **100% Local BYOK Vault + Outbound DLP Firewall:** supports **OpenAI, Anthropic Claude, Google Gemini, OpenRouter, DeepSeek, Groq, xAI Grok, and Ollama / LM Studio**. Keys live strictly on your machine (`~/.mekia_connect/byok_vault.json` mode `0600` or browser `localStorage` in web mode) and are never sent to Metakron AWS.
+
+### 3. Automatic Live Web Search Escalation & Strict RAG-Only Policy
+- **Zero hallucinations on live facts:** queries about current real-time facts (current presidents/leaders, today's USD/TRM or crypto prices, news, weather) automatically escalate to your connected Cloud BYOK model with **Live Web Search** (`web_search` + **Web** toggle). If no cloud key is connected, MEKIA honestly explains that the offline local model lacks internet access.
+- **Strict RAG-only (zero raw LOGOS dumps):** every reply is generated by your active model (local Qwen 4 or Cloud BYOK). The **Living Library (`42,890+` entries)** and **LOGOS Knowledge Graph (`97,512` concepts & relations)** are injected strictly as verifiable RAG context `[BIB-1..N]` in `< 15 ms`.
+
+### 4. Compact Lazy-Load MCP (`-82.7%` Overhead), Polyglot Shield & Collective Brain
+- **Compact MCP Mode:** exposes only **3 root tools** (`mekia_consult`, `mekia_absorb`, `mekia_tools`) at startup and unlocks all **18 full tools** + `mekia_library_search` on demand.
+- **11-Language Polyglot Shield (`< 5 ms`, `0` tokens):** deterministic static security & bug audit for Python, TypeScript, JavaScript, Rust, C, C++, Go, C#, SQL, Bash, and PowerShell + Atomic Snapshot/Undo + `mekia guard install`.
+- **Cross-IDE Collective Brain & DLP Proxy:** ONNX MiniLM-L12 (384-dim) embeddings, multi-IDE corroborations, `▲`/`▼` community voting, outbound secret redaction, spend-loop detection, failover, and FinOps.
+
+---
+
+## Transparent Pricing
+
+- **Local Engine, `mekia-qwen-4-local` & MEKIA Studio (`$0` forever):** unlimited local inference, Studio GUI, BYOK Roles, 11L Shield, SymPy, DLP Proxy, Snapshot/Undo, Git Guard, and Compact MCP.
+- **Free Plan (`$0/mo`):** 40 Cloud Living Library / Collective Brain queries/day + 10 web asks/day + **+15 extra free Cloud queries** for every verified global recipe you contribute.
+- **Pro Plan (`$5 USD/mo`):** 100% ad-free, 2,000 Cloud queries/day, 500 web asks/day, up to 5 synced devices, and 365-day FinOps history with CSV/JSON export.
+- **Team (`$12/seat/mo`) & Enterprise (from `$299/mo` dedicated AWS VPC):** Private Org Brain, centralized DLP, SAML/OIDC SSO, and SLA.
+
+---
+
+## Essential Commands
+
+```bash
+mekia up                           # 1-step setup: login + 8 IDEs + mekia-qwen-4-local + Hub
+mekia use claude                   # Launch Claude Code on local mekia-qwen-4-local ($0)
+mekia use codex                    # Launch Codex CLI with --profile mekia-local
+mekia use opencode                 # Launch OpenCode on mekia-local/mekia-qwen-4-local
+mekia local-model                  # Show endpoints, status & setup guide for all 8 IDEs
+mekia local-model enable claude    # Persist mekia-qwen-4-local in ~/.claude/settings.json
+mekia studio                       # Open MEKIA Studio GUI at http://127.0.0.1:8788/
+mekia doctor                       # Full diagnostic: Hub, GPU, Qwen 4, Living Library & 8 IDEs
+mekia proxy-env --local            # Print OPENAI_MODEL / ANTHROPIC_MODEL = mekia-qwen-4-local
+mekia model unload                 # Unload Qwen 4 immediately (0 MB VRAM standby)
+```
