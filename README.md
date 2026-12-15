@@ -2,7 +2,7 @@
 
 > **Idioma / Language:** **Español** · [English](https://github.com/stiven-skyward/mekia-connect/blob/main/README.en.md)
 
-Infraestructura local-híbrida de IA soberana y **MEKIA Studio** (interfaz gráfica agéntica local y web) para **Windows, macOS y Linux**: elige **`mekia-qwen-4-local` (`$0`)** como modelo local directamente en **OpenCode, Claude Code, Codex, Cursor, Windsurf, VS Code, Hermes y Antigravity**, orquesta tus modelos locales (`$0`) y tus propias claves de nube (**BYOK**) con roles independientes (**Orquestador**, **Ejecutor**, **Revisor**), **escalación automática a Búsqueda Web en vivo** para datos actuales, **Biblioteca Viva RAG estricta (`42,890+` fichas verificadas ES ↔ EN)**, **binarios nativos Windows + Linux x86_64 CPU/CUDA con sampler C11 Anti-CJK**, **Modo MCP Compacto (`-82.7%`)**, **Escudo Políglota (11 lenguajes)** y **Proxy DLP**.
+Infraestructura local-híbrida de IA soberana y **MEKIA Studio** (interfaz gráfica agéntica local y web) para **Windows, macOS y Linux**: elige **`mekia-qwen-4-local` (`$0`)** como modelo local directamente en **OpenCode, Claude Code, Codex, Cursor, Windsurf, VS Code, Hermes y Antigravity**, orquesta tus modelos locales (`$0`) y tus propias claves de nube (**BYOK**) con roles independientes (**Orquestador**, **Ejecutor**, **Revisor**), **escalación automática a Búsqueda Web en vivo** para datos actuales, **Biblioteca Viva RAG estricta (`42,890+` fichas verificadas ES ↔ EN)**, **binarios nativos Windows + Linux x86_64 CPU/CUDA con sampler C11 Anti-CJK**, **Modo MCP Compacto (`-79.6%`)**, **Escudo Políglota (11 lenguajes)** y **Proxy DLP**.
 
 - **Web oficial:** https://metakronlabs.com
 - **MEKIA Studio (Web + Puente Local) y Dashboard:** https://metakronlabs.com/app#studio
@@ -31,7 +31,7 @@ curl -fsSL https://api.metakronlabs.com/connect/install.sh | bash
 pip install --upgrade mekia-connect && mekia up
 mekia studio
 ```
-- `mekia up` realiza login (si falta), auto-diagnóstico de hardware y de los 8 IDEs, activa MCP Compacto (`-82.7%`), inicia el Hub local en `127.0.0.1:8788` y verifica la conexión en vivo.
+- `mekia up` realiza login (si falta), auto-diagnóstico de hardware y de los 8 IDEs, activa MCP Compacto (`-79.6%`), inicia el Hub local en `127.0.0.1:8788` y verifica la conexión en vivo.
 - `mekia studio` abre **MEKIA Studio** en tu navegador conectado al Hub local.
 
 ---
@@ -58,11 +58,11 @@ Workbench agéntico monocromático con **18 herramientas nativas** (explorador d
   - **Claude Code:** ejecuta `mekia use claude` (o `mekia local-model enable claude` para dejarlo persistente en `~/.claude/settings.json`).
   - **ChatGPT Codex CLI:** perfil registrado automáticamente en `~/.codex/mekia-local.config.toml` (`wire_api = "responses"`) -> ejecuta `codex --profile mekia-local` (o `mekia use codex`).
   - **Cursor:** recomendado por **MCP Multi-Rol local** (sin túnel, regla `alwaysApply: true`, skills `~/.cursor/skills/` y *User Rules* globales: nube orquesta, `mekia-qwen-4-local` ejecuta y Escudo 11L audita). *Nota:* Cursor enruta *Override OpenAI Base URL* por su nube (`api2.cursor.sh`), así que un `127.0.0.1` directo en el selector requiere un túnel HTTPS (`cloudflared tunnel --url http://127.0.0.1:8788`).
-  - **Google Antigravity:** MCP + **plugin always-on Multi-Rol** (`~/.gemini/config/plugins/mekia-connect/rules/AGENTS.md`) + skill `mekia-qwen-4-local` (`mekia_consult(role="executor")`).
+  - **Google Antigravity:** MCP + **plugin always-on Multi-Rol** (`~/.gemini/config/plugins/mekia-connect/rules/AGENTS.md`) + skill `mekia-qwen-4-local` (`mekia_consult(role="executor", max_tokens=64..8192)`).
   - **Windsurf / Hermes Agent:** Hermes auto-configurado en `~/.hermes/mekia-provider.yaml`; Windsurf conectado vía MCP local (`mcp_config.json`) + `http://127.0.0.1:8788/v1` si admite localhost.
-- Incluye binarios nativos **Windows (`.exe` + CUDA `.dll`) y Linux x86_64 (`bin/mekia` + `libmekia_cuda.so` con `sm_61..sm_89`)**, sampler nativo C11 **Anti-CJK (`ban_cjk`)** y **Gobernador Adaptativo** (`auto | cpu | hybrid | gpu`, `0 MB VRAM` en reposo).
+- Incluye binarios nativos **Windows (`.exe` + CUDA `.dll`) y Linux x86_64 (`bin/mekia` + `libmekia_cuda.so` con `sm_61..sm_89`)**, sampler nativo C11 **Anti-CJK (`ban_cjk`)**, guardia **Anti-Think-Leak** (bloquea monólogo interno sin `<think>` y cierra bloques Markdown al truncar), anclaje **Logos RAG automático** de alta confianza (`≥ 0.85`), salida hasta **`8192` tokens** (con `finish_reason`/`stop_reason` exacto en OpenAI/Anthropic) y **Gobernador Adaptativo** (`auto | cpu | hybrid | gpu`, `0 MB VRAM` en reposo).
 
-### 4. Modo MCP Compacto Lazy-Load (`-82.7%` Overhead) y 8 IDEs
+### 4. Modo MCP Compacto Lazy-Load (`-79.6%` Overhead) y 8 IDEs
 - Expone solo **3 herramientas raíz** (`mekia_consult`, `mekia_absorb`, `mekia_tools`) al arrancar la sesión y desbloquea bajo demanda las **18 herramientas completas** + `mekia_library_search`.
 - Auto-conexión para **OpenCode, Claude Code, Cursor, Codex, Antigravity, Windsurf, VS Code y Hermes**.
 
