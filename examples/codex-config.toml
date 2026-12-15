@@ -1,15 +1,16 @@
 # MEKIA Connect — ChatGPT Codex CLI (MCP + Local Model Profile)
+# Save the provider in ~/.codex/config.toml and the profile block below in ~/.codex/mekia-local.config.toml
 [mcp_servers.mekia]
 url = "http://127.0.0.1:8788/mcp?ide=codex"
 startup_timeout_sec = 30
 tool_timeout_sec = 240
 
-# Selectable Local Model ($0): launch with `codex --profile mekia-local`
 [model_providers.mekia_local]
 name = "MEKIA Local ($0)"
 base_url = "http://127.0.0.1:8788/v1"
-wire_api = "chat"
+wire_api = "responses"
+http_headers = { "X-Mekia-Ide" = "codex" }
 
-[profiles.mekia-local]
-model_provider = "mekia_local"
-model = "mekia-qwen-4-local"
+# --- ~/.codex/mekia-local.config.toml (launch with: codex --profile mekia-local) ---
+# model_provider = "mekia_local"
+# model = "mekia-qwen-4-local"
