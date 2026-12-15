@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.metakronlabs/mekia",
   "title": "MEKIA Connect & Studio",
-  "description": "MEKIA Studio (BYOK + local Qwen 4), compact MCP (-79.6%), 42K+ RAG Living Library & 11L shield",
+  "description": "MEKIA Studio (BYOK + local Qwen 4), compact MCP (-80.2%), 42K+ RAG Living Library & 11L shield",
   "version": "1.4.0-alpha.10",
   "websiteUrl": "https://metakronlabs.com",
   "repository": {
