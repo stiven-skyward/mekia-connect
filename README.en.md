@@ -28,7 +28,8 @@ curl -fsSL https://api.metakronlabs.com/connect/install.sh | bash
 
 ### Option B — Full Local Engine (`$0` Forever) + `mekia-qwen-4-local` + MEKIA Studio GUI
 ```bash
-pip install --upgrade mekia-connect && mekia up
+pip install --upgrade mekia-connect
+mekia up
 mekia local-model       # View local endpoints & guide for all 8 editors
 mekia studio            # Launch MEKIA Studio GUI at http://127.0.0.1:8788/
 ```
