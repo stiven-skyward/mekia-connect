@@ -1,0 +1,36 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "mekia-local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "MEKIA Local ($0)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8788/v1",
+        "apiKey": "mekia-local"
+      },
+      "models": {
+        "mekia-qwen-4-local": {
+          "name": "MEKIA Qwen 4 Local ($0)",
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        },
+        "mekia-local-auto": {
+          "name": "MEKIA Local Auto (Brain-First + Qwen 4)",
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "mekia": {
+      "type": "remote",
+      "url": "http://127.0.0.1:8788/mcp?ide=opencode",
+      "enabled": true
+    }
+  }
+}
