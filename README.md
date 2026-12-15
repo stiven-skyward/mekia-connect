@@ -1,6 +1,8 @@
 # MEKIA Connect & MEKIA Studio (`mekia-connect` v1.4)
 
-Infraestructura local-híbrida de IA soberana y **MEKIA Studio** (interfaz gráfica agéntica local y web) para **Windows, macOS y Linux**: orquesta tus modelos locales (`$0`) y tus propias claves de nube (**BYOK**) con roles independientes (**Orquestador**, **Ejecutor**, **Revisor**), **escalación automática a Búsqueda Web en vivo** para datos actuales, **Biblioteca Viva RAG estricta (`42,890+` fichas verificadas ES ↔ EN)**, **Qwen 4 local con sampler nativo C11 Anti-CJK**, **conector 1-comando para 8 IDEs**, **Modo MCP Compacto (`-82.7%`)**, **Escudo Políglota (11 lenguajes)** y **Proxy DLP**.
+> **Idioma / Language:** **Español** · [English](https://github.com/stiven-skyward/mekia-connect/blob/main/README.en.md)
+
+Infraestructura local-híbrida de IA soberana y **MEKIA Studio** (interfaz gráfica agéntica local y web) para **Windows, macOS y Linux**: elige **`mekia-qwen-4-local` (`$0`)** como modelo local directamente en **OpenCode, Claude Code, Codex, Cursor, Windsurf, VS Code, Hermes y Antigravity**, orquesta tus modelos locales (`$0`) y tus propias claves de nube (**BYOK**) con roles independientes (**Orquestador**, **Ejecutor**, **Revisor**), **escalación automática a Búsqueda Web en vivo** para datos actuales, **Biblioteca Viva RAG estricta (`42,890+` fichas verificadas ES ↔ EN)**, **binarios nativos Windows + Linux x86_64 CPU/CUDA con sampler C11 Anti-CJK**, **Modo MCP Compacto (`-82.7%`)**, **Escudo Políglota (11 lenguajes)** y **Proxy DLP**.
 
 - **Web oficial:** https://metakronlabs.com
 - **MEKIA Studio (Web + Puente Local) y Dashboard:** https://metakronlabs.com/app#studio
