@@ -41,12 +41,13 @@ mekia studio            # Launch MEKIA Studio GUI at http://127.0.0.1:8788/
 
 ### 1. Selectable Local Model `mekia-qwen-4-local` (`$0`) in Any Editor
 Choose **`mekia-qwen-4-local`** (local Qwen 4 at `$0`) directly inside your favorite editor through local **OpenAI (`/v1/chat/completions`, `/v1/models`)**, **OpenAI Responses (`/v1/responses`)**, **Anthropic (`/v1/messages`, `/v1/messages/count_tokens`)**, and Ollama (`/api/tags`) APIs:
-- **OpenCode:** auto-registered by `mekia up` → open `/models` and pick **`MEKIA Qwen 4 Local ($0)`** (`mekia-local/mekia-qwen-4-local`), or run `mekia use opencode`.
+- **OpenCode:** auto-registered by `mekia up` (`tool_call: true`) → open `/models` and pick **`MEKIA Qwen 4 Uncensored Local ($0)`** (`mekia-local/mekia-qwen-4-local`), or run `mekia use opencode`.
+- **VS Code:** auto-registered in `chatLanguageModels.json` (native BYOK, `toolCalling: true`) and `mcp.json` (reload window → *Chat: Manage Language Models*; also auto-registered in Continue.dev when present).
 - **Claude Code:** run **`mekia use claude`** (or `mekia local-model enable claude` to persist in `~/.claude/settings.json`, reversible with `disable`).
-- **ChatGPT Codex CLI:** profile auto-registered in `~/.codex/config.toml` → run **`codex --profile mekia-local`** or `mekia use codex`.
-- **Cursor / Windsurf / VS Code (Copilot BYOK, Cline, Continue):** `Base URL: http://127.0.0.1:8788/v1` · `API Key: mekia-local` · `Model: mekia-qwen-4-local` (auto-registered in Continue.dev when present).
-- **Hermes Agent:** auto-configured in `~/.hermes/mekia-provider.yaml` with `default: mekia-qwen-4-local`.
-- **Google Antigravity:** auto-installed `mekia-qwen-4-local` skill + MCP `mekia_consult(model="mekia-qwen-4-local")`.
+- **ChatGPT Codex CLI:** profile auto-registered in `~/.codex/mekia-local.config.toml` (`wire_api = "responses"`) → run **`codex --profile mekia-local`** or `mekia use codex`.
+- **Cursor:** recommended via **local Multi-Role MCP** (no tunnel, `alwaysApply: true` rule: cloud orchestrates, `mekia-qwen-4-local` executes, 11L Shield audits). *Note:* Cursor routes *Override OpenAI Base URL* through its cloud (`api2.cursor.sh`), so raw `127.0.0.1` in Cursor's dropdown requires an HTTPS tunnel (`cloudflared tunnel --url http://127.0.0.1:8788`).
+- **Google Antigravity:** MCP + **always-on Multi-Role plugin** (`~/.gemini/config/plugins/mekia-connect/rules/AGENTS.md`) + `mekia-qwen-4-local` skill (`mekia_consult(role="executor")`).
+- **Windsurf / Hermes Agent:** Hermes auto-configured in `~/.hermes/mekia-provider.yaml`; Windsurf linked via local MCP (`mcp_config.json`) + `http://127.0.0.1:8788/v1` when localhost is allowed.
 - Ships **native Windows (`.exe` + `mekia_cuda.dll`) and Linux x86_64 (`bin/mekia` + `libmekia_cuda.so` supporting `sm_61..sm_89` including 2 GB VRAM NVIDIA GPUs in hybrid mode)**, C11 **Anti-CJK (`ban_cjk`)** sampler, and Adaptive Governor (`0 MB VRAM` at idle).
 
 ### 2. MEKIA Studio (Local GUI `127.0.0.1:8788` + Web `metakronlabs.com/app#studio`)
