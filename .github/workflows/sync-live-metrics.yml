@@ -1,0 +1,82 @@
+name: Sync Live MEKIA Metrics & PyPI Version
+
+on:
+  schedule:
+    - cron: '17 */12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Update README, llms.txt & server.json from live API/PyPI
+        run: |
+          python - <<'PY'
+          import json, re, urllib.request
+          from pathlib import Path
+
+          def get(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "mekia-github-sync/1.4"})
+              with urllib.request.urlopen(req, timeout=15) as r:
+                  return json.loads(r.read().decode("utf-8"))
+
+          health = get("https://api.metakronlabs.com/health")
+          pypi = get("https://pypi.org/pypi/mekia-connect/json")
+          pm = health.get("public_metrics") or {}
+          kb = health.get("kb") or {}
+          lr = health.get("learned") or {}
+          streams = pm.get("biblioteca_viva_streams") or kb.get("biblioteca_viva_streams") or {}
+
+          ver = str(pypi["info"]["version"]).strip()
+          semver = re.sub(r"a(\d+)$", r"-alpha.\1", ver)
+          bib = int(pm.get("biblioteca_viva_docs") or (int(kb.get("biblioteca_viva_docs") or 0) + int(lr.get("global_entries") or 0)))
+          lt = int(pm.get("logos_total") or (int(kb.get("logos_concepts") or 0) + int(kb.get("logos_relations") or 0)))
+          if bib <= 0:
+              raise SystemExit("Invalid bib count")
+
+          bib_s = f"{bib:,}"
+          lt_s = f"{lt:,}"
+          bib_k = bib // 1000
+
+          for fname in ("README.md", "README.en.md", "llms.txt"):
+              p = Path(fname)
+              if not p.is_file():
+                  continue
+              orig = p.read_text(encoding="utf-8")
+              txt = re.sub(r"(`mekia-connect`\s+)1\.\d+\.\d+[a-z0-9.\-]*\b", rf"\g<1>{ver}", orig)
+              txt = re.sub(r"\b\d{2},\d{3}\+(?=\s*(?:fichas|entries|verified entries|ES↔EN entries))", f"{bib_s}+", txt)
+              txt = re.sub(r"\b\d{2},\d{3}\+`(?=\s*(?:fichas|entries))", f"{bib_s}+`", txt)
+              txt = re.sub(r"\b\d{2},\d{3}(?=\s+concepts\s*&\s*relations)", lt_s, txt)
+              if txt != orig:
+                  p.write_text(txt, encoding="utf-8")
+                  print("Updated", fname)
+
+          sp = Path("server.json")
+          if sp.is_file():
+              sd = json.loads(sp.read_text(encoding="utf-8"))
+              orig_s = json.dumps(sd, sort_keys=True)
+              sd["version"] = semver
+              if isinstance(sd.get("description"), str):
+                  sd["description"] = re.sub(r"\b\d{2,}K\+(?=\s+RAG Living Library)", f"{bib_k}K+", sd["description"])
+              if json.dumps(sd, sort_keys=True) != orig_s:
+                  sp.write_text(json.dumps(sd, indent=2) + "\n", encoding="utf-8")
+                  print("Updated server.json")
+          PY
+      - name: Commit & push if changed
+        run: |
+          if git diff --quiet; then
+            echo "No metric or version changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md README.en.md llms.txt server.json
+          git commit -m "chore: auto-sync live metrics & PyPI version"
+          git push
