@@ -52,7 +52,17 @@ Workbench agéntico monocromático con **18 herramientas nativas** (explorador d
 - **Datos actuales sin alucinaciones:** preguntas sobre hechos en tiempo real (presidente actual, precio del dólar/TRM hoy, criptomonedas, noticias, clima) escalan automáticamente al modelo de nube BYOK con **Búsqueda Web en vivo** (`web_search` + interruptor **Web**). Si no hay clave de nube conectada, MEKIA avisa honestamente que el modelo local offline no cuenta con acceso a internet.
 - **RAG estricto (cero volcados crudos de LOGOS):** todas las respuestas las genera tu modelo activo (Qwen 4 local o BYOK de nube). La **Biblioteca Viva (`42,896+` fichas)** y el **Grafo LOGOS (`97,512` conceptos y relaciones)** se inyectan únicamente como contexto RAG verificable `[BIB-1..N]` en `< 15 ms`.
 
-### 3. Modelo Local Seleccionable `mekia-qwen-4-local` en Cualquier Editor (`.mkia v2`, C11 Anti-CJK)
+### 3. Enrutador Inteligente Multi-Nivel (`T0 → T5`, `mekia-auto` y Esfuerzo Adaptativo)
+Aprovecha **todos los modelos y niveles de esfuerzo** de tu suscripción (Claude Code, Codex, Cursor, Antigravity, OpenCode, VS Code, Windsurf, Hermes y BYOK) empezando por la opción más barata capaz y escalando **un solo peldaño a la vez** cuando la verificación determinista detecta un fallo o sube la complejidad:
+- **`T0` (`$0`, `<15 ms`):** determinista (SymPy, Escudo 11L, Memoria Colectiva/Local).
+- **`T1` (`$0`):** `mekia-qwen-4-local` para tareas simples, tests, docs, boilerplate y traducciones (verificado antes de devolver).
+- **`T2` (Económico · `low`):** `claude-haiku-5-5` / `gpt-5.6-luna` / `gemini-4-hydrogen` / `composer-2.5` — ejecutor rápido y **primer escalón de reparación si `T1` falla**.
+- **`T3` (Balanceado · `medium`):** `claude-sonnet-5-5` / `gpt-6.1-terra` / `gemini-4-neon` — multi-archivo, debugging y diseño API.
+- **`T4` (Frontera · `high`):** `claude-opus-5-5` / `gpt-6.2-sol` / `gemini-4-carbon` — arquitectura profunda, seguridad y concurrencia crítica.
+- **`T5` (Ultra-Frontera · `max`, preset `quality`):** `claude-fable-5-2` / `gpt-6.2-astra` / `gemini-4-argon`.
+- Incluye presets **`eco` | `balanced` | `quality` | `local_only`**, techo configurable (`--max-tier T1..T5`), tope de costo por turno (`cap-usd`), **aprendizaje empírico de suelos** por `(IDE, categoría)`, modelo virtual **`mekia-auto`**, 4 subagentes nativos para Claude Code (`~/.claude/agents/mekia-t*.md`), 4 perfiles TOML para Codex (`mekia-auto|fast|balanced|frontier`), reescritura opcional de modelo + esfuerzo en el proxy (`mekia use claude|codex|opencode --smart` y `mekia router proxy on`) con fallback automático ante `model_not_found`, y `mekia_consult(role="route")` manteniendo **3/18** herramientas MCP compactas (`-79.6%`).
+
+### 4. Modelo Local Seleccionable `mekia-qwen-4-local` en Cualquier Editor (`.mkia v2`, C11 Anti-CJK)
 - Elige **`mekia-qwen-4-local`** (Qwen 4 local a `$0`) directamente en tu editor favorito a través de las APIs locales **OpenAI (`/v1/chat/completions`, `/v1/models`)**, **OpenAI Responses (`/v1/responses`)**, **Anthropic (`/v1/messages`, `/v1/messages/count_tokens`)** y descubrimiento Ollama (`/api/tags`):
   - **OpenCode:** registrado automáticamente al ejecutar `mekia up` (`tool_call: true`) -> abre `/models` y selecciona **`MEKIA Qwen 4 Uncensored Local ($0)`**.
   - **VS Code:** registrado automáticamente en `chatLanguageModels.json` (BYOK nativo, `toolCalling: true`) y `mcp.json` (recarga ventana -> *Chat: Manage Language Models*; también Continue.dev).
@@ -63,11 +73,11 @@ Workbench agéntico monocromático con **18 herramientas nativas** (explorador d
   - **Windsurf / Hermes Agent:** Hermes auto-configurado en `~/.hermes/mekia-provider.yaml`; Windsurf conectado vía MCP local (`mcp_config.json`) + `http://127.0.0.1:8788/v1` si admite localhost.
 - Incluye binarios nativos **Windows (`.exe` + CUDA `.dll`) y Linux x86_64 (`bin/mekia` + `libmekia_cuda.so` con `sm_61..sm_89`)**, sampler nativo C11 **Anti-CJK (`ban_cjk`)**, guardia **Anti-Think-Leak** (bloquea monólogo interno sin `<think>` y cierra bloques Markdown al truncar), anclaje **Logos RAG automático** con filtrado de stopwords ES/EN y solapamiento léxico (`≥ 0.72` con solapamiento o `≥ 0.85`), **auditor determinista de estequiometría química y seguridad** (`review_flags`/`review_priority` con auto-reintento), salida hasta **`8192` tokens** (con `finish_reason`/`stop_reason` exacto en OpenAI/Anthropic) y **Gobernador Adaptativo** (`auto | cpu | hybrid | gpu`, `0 MB VRAM` en reposo).
 
-### 4. Modo MCP Compacto Lazy-Load (`-79.6%` Overhead) y 8 IDEs
+### 5. Modo MCP Compacto Lazy-Load (`-80.2%` Overhead) y 8 IDEs
 - Expone solo **3 herramientas raíz** (`mekia_consult`, `mekia_absorb`, `mekia_tools`) al arrancar la sesión y desbloquea bajo demanda las **18 herramientas completas** + `mekia_library_search`.
 - Auto-conexión para **OpenCode, Claude Code, Cursor, Codex, Antigravity, Windsurf, VS Code y Hermes**.
 
-### 5. Escudo Políglota (11 Lenguajes), Cerebro Colectivo y Proxy DLP
+### 6. Escudo Políglota (11 Lenguajes), Cerebro Colectivo y Proxy DLP
 - **Escudo Políglota (`< 5 ms`, `0` tokens):** auditoría estática determinista para Python, TypeScript, JavaScript, Rust, C, C++, Go, C#, SQL, Bash y PowerShell + Snapshot/Undo atómico + `mekia guard install`.
 - **Cerebro Colectivo Multi-IDE:** embeddings ONNX MiniLM-L12 (384-dim), corroboraciones multi-IDE, votación `▲`/`▼`, filtro DLP/anti-inyección y cuarentena automática.
 - **Proxy Transparente OpenAI / Anthropic (`127.0.0.1:8788`):** redacción DLP saliente de API keys/JWTs/secretos, compresión de logs, detección de bucles, failover y FinOps.
@@ -88,8 +98,15 @@ Workbench agéntico monocromático con **18 herramientas nativas** (explorador d
 ```bash
 mekia up                           # Instalación 1-paso: login + 8 IDEs + modelo mekia-qwen-4-local + Hub
 mekia use claude                   # Lanzar Claude Code usando el modelo local mekia-qwen-4-local ($0)
+mekia use claude --smart           # Lanzar Claude Code con enrutador inteligente T0->T5 y esfuerzo adaptativo
 mekia use codex                    # Lanzar Codex CLI con --profile mekia-local (mekia-qwen-4-local)
+mekia use codex --smart            # Lanzar Codex CLI con --profile mekia-auto (T0->T5)
 mekia use opencode                 # Lanzar OpenCode con mekia-local/mekia-qwen-4-local
+mekia use opencode --smart         # Lanzar OpenCode con mekia-local/mekia-auto (T0->T5)
+mekia router status --ide claude   # Ver politica, escalera T0->T5, esfuerzo y estadisticas de enrutamiento
+mekia router classify "tu tarea"   # Simular clasificacion, modelo, esfuerzo y ahorro estimado
+mekia router mode eco              # Cambiar preset: eco | balanced | quality | local_only
+mekia router apply                 # Re-aplicar reglas T0->T5, perfiles Codex y subagentes Claude
 mekia local-model                  # Ver endpoints, estado y guía para usar mekia-qwen-4-local en los 8 IDEs
 mekia local-model enable claude    # Fijar mekia-qwen-4-local de forma permanente en ~/.claude/settings.json
 mekia studio                       # Abrir MEKIA Studio GUI en http://127.0.0.1:8788/
