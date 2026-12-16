@@ -107,6 +107,15 @@ mekia router status --ide claude   # Ver politica, escalera T0->T5, esfuerzo y e
 mekia router classify "tu tarea"   # Simular clasificacion, modelo, esfuerzo y ahorro estimado
 mekia router mode eco              # Cambiar preset: eco | balanced | quality | local_only
 mekia router apply                 # Re-aplicar reglas T0->T5, perfiles Codex y subagentes Claude
+
+# Skills Adaptativas (45 skills SKILL.md listas + auto-aprendizaje de tareas repetitivas)
+mekia skills list                  # Ver las 45+ skills integradas (matemáticas T0, login/UI, web, docs, GitHub, DevOps...)
+mekia skills match "crear login"   # Comprobar qué skill encaja y si pide confirmación
+mekia skills run math-calculus-advanced "integral de 0 a pi de sin(x)"   # Ejecutar skill determinista T0 ($0)
+mekia skills learn --scan-history  # Detectar tareas repetitivas en tu historial y proponer nuevas skills
+mekia skills confirm <slug>        # Activar una skill candidata (añade --always para recordar 'siempre usar')
+mekia skills import-github <url>   # Importar SKILL.md desde GitHub (solo GET, sin ejecutar scripts)
+mekia skills export --ide all      # Exportar SKILL.md a Antigravity, Claude Code, Codex, Cursor, OpenCode, Windsurf y VS Code
 mekia local-model                  # Ver endpoints, estado y guía para usar mekia-qwen-4-local en los 8 IDEs
 mekia local-model enable claude    # Fijar mekia-qwen-4-local de forma permanente en ~/.claude/settings.json
 mekia studio                       # Abrir MEKIA Studio GUI en http://127.0.0.1:8788/
