@@ -1,4 +1,4 @@
-# Metakron Labs — MEKIA v1.4 Public Alpha (`mekia-connect` 1.4.0a13)
+# Metakron Labs — MEKIA v1.4 Public Alpha (`mekia-connect` 1.4.0a14)
 
 > Sovereign local-first AI workbench (MEKIA Studio GUI with Multi-Role Orchestration, BYOK Vault, Outbound DLP, and Automatic Real-Time Web Search), selectable local model `mekia-qwen-4-local` ($0) across 8 AI editors, native Windows + Linux x86_64 CPU/CUDA binaries, -79.6% compact MCP gateway, strict RAG over a 42,890+ compiler-verified bilingual Living Library (ES/EN), and 11-language Polyglot Shield.
 
