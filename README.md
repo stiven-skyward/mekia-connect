@@ -116,6 +116,9 @@ mekia skills learn --scan-history  # Detectar tareas repetitivas en tu historial
 mekia skills confirm <slug>        # Activar una skill candidata (añade --always para recordar 'siempre usar')
 mekia skills import-github <url>   # Importar SKILL.md desde GitHub (solo GET, sin ejecutar scripts)
 mekia skills export --ide all      # Exportar SKILL.md a Antigravity, Claude Code, Codex, Cursor, OpenCode, Windsurf y VS Code
+mekia skills evolve                # Evolución incremental (triggers, lecciones, bajada de tier, compilación T0; también corre automático cada 15 min)
+mekia skills history <slug>        # Ver historial de versiones y madurez (L0..L3) de una skill
+mekia skills rollback <slug>       # Revertir una skill a su versión estable anterior
 mekia local-model                  # Ver endpoints, estado y guía para usar mekia-qwen-4-local en los 8 IDEs
 mekia local-model enable claude    # Fijar mekia-qwen-4-local de forma permanente en ~/.claude/settings.json
 mekia studio                       # Abrir MEKIA Studio GUI en http://127.0.0.1:8788/
