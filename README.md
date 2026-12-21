@@ -82,10 +82,10 @@ Aprovecha **todos los modelos y niveles de esfuerzo** de tu suscripción (Claude
 - **Cerebro Colectivo Multi-IDE:** embeddings ONNX MiniLM-L12 (384-dim), corroboraciones multi-IDE, votación `▲`/`▼`, filtro DLP/anti-inyección y cuarentena automática.
 - **Proxy Transparente OpenAI / Anthropic (`127.0.0.1:8788`):** redacción DLP saliente de API keys/JWTs/secretos, compresión de logs, detección de bucles, failover y FinOps.
 
-### 7. MKIR v3.0 — Lenguaje Autónomo para IAs (BPE Compacto + Tier-0 `<1 ms` + Multihilo AVX-512 > OpenBLAS + Z3 + Puentes)
-- **Uso autónomo sin intervención humana:** cualquier IA descubre MKIR v3.0 vía `https://metakronlabs.com/.well-known/mkir.json`, `https://metakronlabs.com/mkir-spec.md`, MCP remoto/local (`mekia_lang`, **30 acciones**) o `POST /v1/lang/auto_solve`, resolviendo en **1 sola llamada** desde código (`MKIR/Python/TS/Rust/C`) o por intención sobre la **Stdlib verificada Z3** (`<2 ms`, `$0`, ahora con `matmul`, `conv1d`, `softmax`, `prefix_sum` y `map<K,V>`/`str`).
-- **Auto-reparación `<1 ms` + VM Tier-0 instantánea + sintaxis BPE-compacta:** `auto_fix` corrige paréntesis, `let`, literales `i64/f64` y parámetros faltantes en `<1 ms` (subiendo el éxito de LLMs en 1 pasada hacia 100%) y reporta `cegis_repairs` + `repair_feedback`; `run_fast` ejecuta micro-scripts en `<1 ms` con `0.0 ms` de compilación; la sintaxis BPE-compacta (`a:f64[]`, `a[i]`, `m[r,c,cols]`, `a.len`, `@fn`) usa menos tokens `cl100k_base` que TypeScript (`-4.3%`), C++20 (`-11.0%`), Rust (`-16.3%`), CUDA (`-26.9%`), Python (`-35.7%`) y C11 (`-38.7%`).
-- **Rendimiento nativo medido + Puentes de producción (`$0`):** pool CPU multihilo sin bloqueos **LLVM AVX-512/AVX2+FMA** más rápido que NumPy OpenBLAS incluso sin GPU (`12.0 µs` / **5.58×** en `N=100k`, `29.6 µs` / **2.94×** en `N=1M`, **1.06×** en `N=5M`) y **NVIDIA CUDA `sm_89`** (`535.8 GB/s` en RTX 4070), **HashMap + Strings + Puentes `fastapi`/`express_ts`/`pyo3_rust`/`python_sdk`**, certificados auditables **SMT-LIB2**, **CEGIS** y traducción determinista a **10 destinos (`$0`)**.
+### 7. MKIR v4.0 — Lenguaje Autónomo IA con Superpoderes Formales (WASM + Seguridad/Big-O + Equiv Z3 + 8 Puentes + 32 Kernels)
+- **Alcance Full-Stack sin crashes + Compilador puro a WebAssembly (`.wasm`):** tipos algebraicos `opt<T>` / `res<T>`, 14 operaciones de strings/JSON (`str_trim/lower/replace/slice/to_i64`, `json_get`), `map<K,V>`, pipelines `(-> ...)` y **compilador puro en Python a bytecode WebAssembly `.wasm` (`93–581 B`, 0 compiladores externos)** ejecutable en navegadores, Node.js (`0.5–1.1 ms`) y Cloudflare Workers.
+- **Superpoderes Formales a `$0` (`38` acciones MCP / `27` en nube):** **Auditor Seguridad + Flujo de Secretos (Taint) + Complejidad Big-O** (`security_audit`), **Demostrador Z3 de Equivalencia entre Lenguajes** (`prove_equiv`: Python ↔ Rust/TS/C en ~2 ms o contraejemplo exacto), **Sintetizador Z3 de Tests** (`auto_test_gen`: `MKIR`/`pytest`/`vitest`/`Rust`), **Runtime Serverless `<0.3 ms`** (`eval_fn`), **Compositor SHA-256** (`compose`) y **Generador de Micro-Proyectos** (`scaffold`) con **8 puentes host** (`fastapi`, `express_ts`, `cloudflare_worker`, `nextjs_api`, `mcp_server`, `pyo3_rust`, `cli_app`, `python_sdk`).
+- **32 Kernels Z3 + Sintaxis BPE + Velocidad CPU/GPU medida:** **32/32 kernels** en 6 dominios (ML/Tensores, Finanzas/Riesgo, Reglas de Negocio/APIs, Strings/JSON, Option/Result, SIMD), sintaxis BPE-compacta con menos tokens `cl100k_base` que TS (`-4.3%`) hasta C11 (`-38.7%`), pool CPU multihilo **AVX-512/AVX2+FMA** más rápido que NumPy OpenBLAS (`5.58×` en `N=100k`, `2.94×` en `N=1M`, `1.06×` en `N=5M`) y **CUDA `sm_89`** (`535.8 GB/s`).
 
 ---
 
@@ -123,13 +123,14 @@ mekia skills import-github <url>   # Importar SKILL.md desde GitHub (solo GET, s
 mekia skills export --ide all      # Exportar SKILL.md a Antigravity, Claude Code, Codex, Cursor, OpenCode, Windsurf y VS Code
 mekia skills evolve                # Evolución incremental (triggers, lecciones, bajada de tier, compilación T0; también corre automático cada 15 min)
 mekia skills history <slug>        # Ver historial de versiones y madurez (L0..L3) de una skill
-mekia lang auto-solve --intent "matmul" --to rust       # 1 llamada autónoma MKIR v3.0 (Stdlib ML 2D Z3 -> Rust a $0)
-mekia lang run ml_matrix_kernels --fast                 # Ejecución instantánea en VM Tier-0 (<1 ms frío, 0 ms compile)
-mekia lang bpe ml_matrix_kernels                        # Emitir sintaxis BPE ultra-compacta (mismo SHA-256 canónico)
-mekia lang bridge parallel_simd_dot --framework fastapi # Generar puente FastAPI/Express/PyO3/SDK a $0
-mekia lang evolve --fuzz 16                             # Evolución autónoma: fuzzing diferencial + reglas Z3 + 0 regresiones
-mekia lang verify parallel_simd_dot --strict            # Verificación formal Z3 SMT de MKIR v3.0
-mekia lang cegis mi_codigo.py --from python             # Lifter + auto-reparación CEGIS desde contraejemplos ($0)
+mekia lang auto-solve --intent "matmul" --to wasm       # 1 llamada MKIR v4.0 (Stdlib Z3 -> WebAssembly .wasm a $0)
+mekia lang wasm ml_matrix_kernels --verify-node         # Compila a .wasm puro (0 dependencias) y ejecuta en Node.js
+mekia lang audit binary_search                          # Auditoría formal Seguridad + Flujo de Secretos + Big-O
+mekia lang equiv legacy.py rewrite.rs --lang-a python --lang-b rust  # Prueba Z3 de equivalencia entre lenguajes
+mekia lang gentests clamp_and_div --framework pytest    # Sintetiza tests de borde y ramas con Z3 SMT
+mekia lang eval ml_matrix_kernels matmul_cell --args '[[1,2,3,4],[5,6,7,8],2,2,2,0,1]'  # Runtime serverless <0.3 ms
+mekia lang scaffold parallel_simd_dot --framework mcp_server --to rust --out-dir ./mi_mcp  # Micro-proyecto verificado
+mekia lang bridge parallel_simd_dot --to cloudflare_worker  # 8 puentes: FastAPI/Cloudflare/NextJS/MCP/Express/PyO3/CLI
 mekia lang bench parallel_simd_dot par_dot --n 1000000 --gpu  # Benchmark CPU multihilo AVX-512 (> OpenBLAS) + CUDA
 mekia skills rollback <slug>       # Revertir una skill a su versión estable anterior
 mekia local-model                  # Ver endpoints, estado y guía para usar mekia-qwen-4-local en los 8 IDEs
