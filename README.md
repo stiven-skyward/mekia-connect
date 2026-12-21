@@ -2,7 +2,7 @@
 
 > **Idioma / Language:** **Español** · [English](https://github.com/stiven-skyward/mekia-connect/blob/main/README.en.md)
 
-Infraestructura local-híbrida de IA soberana y **MEKIA Studio** (interfaz gráfica agéntica local y web) para **Windows, macOS y Linux**: elige **`mekia-qwen-4-local` (`$0`)** como modelo local directamente en **OpenCode, Claude Code, Codex, Cursor, Windsurf, VS Code, Hermes y Antigravity**, orquesta tus modelos locales (`$0`) y tus propias claves de nube (**BYOK**) con roles independientes (**Orquestador**, **Ejecutor**, **Revisor**), **escalación automática a Búsqueda Web en vivo** para datos actuales, **Biblioteca Viva RAG estricta (`48,899+` fichas verificadas ES ↔ EN)**, **binarios nativos Windows + Linux x86_64 CPU/CUDA con sampler C11 Anti-CJK**, **Modo MCP Compacto (`-79.6%`)**, **Escudo Políglota (11 lenguajes)** y **Proxy DLP**.
+Infraestructura local-híbrida de IA soberana y **MEKIA Studio** (interfaz gráfica agéntica local y web) para **Windows, macOS y Linux**: elige **`mekia-qwen-4-local` (`$0`)** como modelo local directamente en **OpenCode, Claude Code, Codex, Cursor, Windsurf, VS Code, Hermes y Antigravity**, orquesta tus modelos locales (`$0`) y tus propias claves de nube (**BYOK**) con roles independientes (**Orquestador**, **Ejecutor**, **Revisor**), **escalación automática a Búsqueda Web en vivo** para datos actuales, **Biblioteca Viva RAG estricta (`48,900+` fichas verificadas ES ↔ EN)**, **binarios nativos Windows + Linux x86_64 CPU/CUDA con sampler C11 Anti-CJK**, **Modo MCP Compacto (`-79.6%`)**, **Escudo Políglota (11 lenguajes)** y **Proxy DLP**.
 
 - **Web oficial:** https://metakronlabs.com
 - **MEKIA Studio (Web + Puente Local) y Dashboard:** https://metakronlabs.com/app#studio
@@ -50,7 +50,7 @@ Workbench agéntico monocromático con **18 herramientas nativas** (explorador d
 
 ### 2. Escalación Automática a Búsqueda Web y Política RAG Estricta
 - **Datos actuales sin alucinaciones:** preguntas sobre hechos en tiempo real (presidente actual, precio del dólar/TRM hoy, criptomonedas, noticias, clima) escalan automáticamente al modelo de nube BYOK con **Búsqueda Web en vivo** (`web_search` + interruptor **Web**). Si no hay clave de nube conectada, MEKIA avisa honestamente que el modelo local offline no cuenta con acceso a internet.
-- **RAG estricto (cero volcados crudos de LOGOS):** todas las respuestas las genera tu modelo activo (Qwen 4 local o BYOK de nube). La **Biblioteca Viva (`48,899+` fichas)** y el **Grafo LOGOS (`97,512` conceptos y relaciones)** se inyectan únicamente como contexto RAG verificable `[BIB-1..N]` en `< 15 ms`.
+- **RAG estricto (cero volcados crudos de LOGOS):** todas las respuestas las genera tu modelo activo (Qwen 4 local o BYOK de nube). La **Biblioteca Viva (`48,900+` fichas)** y el **Grafo LOGOS (`97,512` conceptos y relaciones)** se inyectan únicamente como contexto RAG verificable `[BIB-1..N]` en `< 15 ms`.
 
 ### 3. Enrutador Inteligente Multi-Nivel (`T0 → T5`, `mekia-auto` y Esfuerzo Adaptativo)
 Aprovecha **todos los modelos y niveles de esfuerzo** de tu suscripción (Claude Code, Codex, Cursor, Antigravity, OpenCode, VS Code, Windsurf, Hermes y BYOK) empezando por la opción más barata capaz y escalando **un solo peldaño a la vez** cuando la verificación determinista detecta un fallo o sube la complejidad:
@@ -82,11 +82,10 @@ Aprovecha **todos los modelos y niveles de esfuerzo** de tu suscripción (Claude
 - **Cerebro Colectivo Multi-IDE:** embeddings ONNX MiniLM-L12 (384-dim), corroboraciones multi-IDE, votación `▲`/`▼`, filtro DLP/anti-inyección y cuarentena automática.
 - **Proxy Transparente OpenAI / Anthropic (`127.0.0.1:8788`):** redacción DLP saliente de API keys/JWTs/secretos, compresión de logs, detección de bucles, failover y FinOps.
 
-### 7. MKIR v1.0 — Lenguaje Nativo para IAs (Z3 SMT + AVX-512 + CUDA `sm_89` + Lifter + CEGIS)
-- **Representación dual sin ambigüedad:** texto canónico prefijo `.mk` (**-33% a -43% menos tokens que Rust**) + binario `.mkb` con verificación criptográfica `SHA-256`, `fma`, paralelismo puro libre de carreras `(par_sum ...)` y cuantificadores `(forall ...)` sobre arreglos.
-- **Verificación formal Z3 + Certificados SMT-LIB2 (`.mkp.json`):** demuestra `div/0`, límites de arreglos (`get_unchecked` seguro), dominio matemático, invariantes y terminación, con re-verificación independiente en un solver Z3 limpio (`mekia lang cert --verify-replay`).
-- **Rendimiento nativo medido:** **LLVM AVX-512/AVX2+FMA** (`11.97 µs/op` en `N=100,000`, **7.36× más rápido que NumPy BLAS** y **277× vs Python**) y **NVIDIA CUDA `sm_89`** (`29.86 µs/op`, **535.8 GB/s** en RTX 4070 para `N=1,000,000`).
-- **Lifter bidireccional + CEGIS + 10 destinos a `$0`:** levanta código Python/TypeScript/Rust/C a MKIR, detecta y auto-repara bugs desde contraejemplos Z3 (`mekia lang cegis`), traduce a **Rust, C11, C++20, CUDA, Go, Python, TypeScript, LLVM IR, ASM x86-64 y ES/EN**, y cuenta con **Playground interactivo** en la pestaña **MKIR** de MEKIA Studio y 20 acciones MCP en `mekia_lang`.
+### 7. MKIR v2.0 — Lenguaje Autónomo y Auto-Evolutivo para IAs (`auto_solve` + Z3 Superopt + AVX-512 + CUDA `sm_89`)
+- **Uso autónomo sin intervención humana:** cualquier IA descubre MKIR vía `https://metakronlabs.com/.well-known/mkir.json`, `https://metakronlabs.com/mkir-spec.md`, MCP remoto/local (`mekia_lang`) o `POST /v1/lang/auto_solve`, resolviendo en **1 sola llamada** desde código (`MKIR/Python/TS/Rust/C`) o por intención sobre la **Stdlib verificada Z3** (`<2 ms`, `$0`).
+- **Auto-evolución continua verificada (0 regresiones):** descubre y demuestra universalmente reglas algebraicas en **Microsoft Z3 SMT** (con Validación de Traducción y cuarentena automática), ejecuta **fuzzing diferencial continuo** con sondas negativas de solidez, auto-afina flags **LLVM / CUDA** por huella de hardware, cosecha kernels `strict_ok=True` y sincroniza en modo **zero-trust** con `api.metakronlabs.com/v1/lang/collective/sync`.
+- **Rendimiento nativo medido:** **LLVM AVX-512/AVX2+FMA** (`11.97 µs/op` en `N=100,000`, **7.36× más rápido que NumPy BLAS** y **277× vs Python**) y **NVIDIA CUDA `sm_89`** (`29.86 µs/op`, **535.8 GB/s** en RTX 4070 para `N=1,000,000`), con **-33% a -43% menos tokens que Rust**, certificados auditables **SMT-LIB2** (`.mkp.json`), motor **CEGIS**, **26 acciones MCP** y traductor determinista a **10 destinos (`$0`)**.
 
 ---
 
@@ -124,9 +123,11 @@ mekia skills import-github <url>   # Importar SKILL.md desde GitHub (solo GET, s
 mekia skills export --ide all      # Exportar SKILL.md a Antigravity, Claude Code, Codex, Cursor, OpenCode, Windsurf y VS Code
 mekia skills evolve                # Evolución incremental (triggers, lecciones, bajada de tier, compilación T0; también corre automático cada 15 min)
 mekia skills history <slug>        # Ver historial de versiones y madurez (L0..L3) de una skill
-mekia lang verify parallel_simd_dot --strict   # Verificación formal Z3 SMT de MKIR v1.0
-mekia lang cegis mi_codigo.py --from python    # Lifter + auto-reparación CEGIS desde contraejemplos ($0)
-mekia lang translate parallel_simd_dot --to cuda  # Traducir a 10 destinos (rust|c11|cpp20|cuda|go|py|ts|es|en)
+mekia lang auto-solve --intent "dot product" --to cuda  # 1 llamada autónoma MKIR v2.0 (Stdlib Z3 -> CUDA a $0)
+mekia lang evolve --fuzz 16                             # Evolución autónoma: fuzzing diferencial + reglas Z3 + 0 regresiones
+mekia lang autotune --gpu                               # Auto-tuner de flags LLVM AVX-512 + CUDA en tu hardware
+mekia lang verify parallel_simd_dot --strict            # Verificación formal Z3 SMT de MKIR v2.0
+mekia lang cegis mi_codigo.py --from python             # Lifter + auto-reparación CEGIS desde contraejemplos ($0)
 mekia lang bench parallel_simd_dot par_dot --n 1000000 --gpu  # Benchmark AVX-512 + CUDA vs NumPy/Node/Python
 mekia skills rollback <slug>       # Revertir una skill a su versión estable anterior
 mekia local-model                  # Ver endpoints, estado y guía para usar mekia-qwen-4-local en los 8 IDEs
