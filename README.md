@@ -2,7 +2,7 @@
 
 > **Idioma / Language:** **Español** · [English](https://github.com/stiven-skyward/mekia-connect/blob/main/README.en.md)
 
-Infraestructura local-híbrida de IA soberana y **MEKIA Studio** (interfaz gráfica agéntica local y web) para **Windows, macOS y Linux**: elige **`mekia-qwen-4-local` (`$0`)** como modelo local directamente en **OpenCode, Claude Code, Codex, Cursor, Windsurf, VS Code, Hermes y Antigravity**, orquesta tus modelos locales (`$0`) y tus propias claves de nube (**BYOK**) con roles independientes (**Orquestador**, **Ejecutor**, **Revisor**), **escalación automática a Búsqueda Web en vivo** para datos actuales, **Biblioteca Viva RAG estricta (`48,901+` fichas verificadas ES ↔ EN)**, **binarios nativos Windows + Linux x86_64 CPU/CUDA con sampler C11 Anti-CJK**, **Modo MCP Compacto (`-79.6%`)**, **Escudo Políglota (11 lenguajes)** y **Proxy DLP**.
+Infraestructura local-híbrida de IA soberana y **MEKIA Studio** (interfaz gráfica agéntica local y web) para **Windows, macOS y Linux**: elige **`mekia-qwen-4-local` (`$0`)** como modelo local directamente en **OpenCode, Claude Code, Codex, Cursor, Windsurf, VS Code, Hermes y Antigravity**, orquesta tus modelos locales (`$0`) y tus propias claves de nube (**BYOK**) con roles independientes (**Orquestador**, **Ejecutor**, **Revisor**), **escalación automática a Búsqueda Web en vivo** para datos actuales, **Biblioteca Viva RAG estricta (`48,902+` fichas verificadas ES ↔ EN)**, **binarios nativos Windows + Linux x86_64 CPU/CUDA con sampler C11 Anti-CJK**, **Modo MCP Compacto (`-79.6%`)**, **Escudo Políglota (11 lenguajes)** y **Proxy DLP**.
 
 - **Web oficial:** https://metakronlabs.com
 - **MEKIA Studio (Web + Puente Local) y Dashboard:** https://metakronlabs.com/app#studio
@@ -50,7 +50,7 @@ Workbench agéntico monocromático con **18 herramientas nativas** (explorador d
 
 ### 2. Escalación Automática a Búsqueda Web y Política RAG Estricta
 - **Datos actuales sin alucinaciones:** preguntas sobre hechos en tiempo real (presidente actual, precio del dólar/TRM hoy, criptomonedas, noticias, clima) escalan automáticamente al modelo de nube BYOK con **Búsqueda Web en vivo** (`web_search` + interruptor **Web**). Si no hay clave de nube conectada, MEKIA avisa honestamente que el modelo local offline no cuenta con acceso a internet.
-- **RAG estricto (cero volcados crudos de LOGOS):** todas las respuestas las genera tu modelo activo (Qwen 4 local o BYOK de nube). La **Biblioteca Viva (`48,901+` fichas)** y el **Grafo LOGOS (`97,512` conceptos y relaciones)** se inyectan únicamente como contexto RAG verificable `[BIB-1..N]` en `< 15 ms`.
+- **RAG estricto (cero volcados crudos de LOGOS):** todas las respuestas las genera tu modelo activo (Qwen 4 local o BYOK de nube). La **Biblioteca Viva (`48,902+` fichas)** y el **Grafo LOGOS (`97,512` conceptos y relaciones)** se inyectan únicamente como contexto RAG verificable `[BIB-1..N]` en `< 15 ms`.
 
 ### 3. Enrutador Inteligente Multi-Nivel (`T0 → T5`, `mekia-auto` y Esfuerzo Adaptativo)
 Aprovecha **todos los modelos y niveles de esfuerzo** de tu suscripción (Claude Code, Codex, Cursor, Antigravity, OpenCode, VS Code, Windsurf, Hermes y BYOK) empezando por la opción más barata capaz y escalando **un solo peldaño a la vez** cuando la verificación determinista detecta un fallo o sube la complejidad:
@@ -82,10 +82,10 @@ Aprovecha **todos los modelos y niveles de esfuerzo** de tu suscripción (Claude
 - **Cerebro Colectivo Multi-IDE:** embeddings ONNX MiniLM-L12 (384-dim), corroboraciones multi-IDE, votación `▲`/`▼`, filtro DLP/anti-inyección y cuarentena automática.
 - **Proxy Transparente OpenAI / Anthropic (`127.0.0.1:8788`):** redacción DLP saliente de API keys/JWTs/secretos, compresión de logs, detección de bucles, failover y FinOps.
 
-### 7. MKIR v4.0 — Lenguaje Autónomo IA con Superpoderes Formales (WASM + Seguridad/Big-O + Equiv Z3 + 8 Puentes + 32 Kernels)
-- **Alcance Full-Stack sin crashes + Compilador puro a WebAssembly (`.wasm`):** tipos algebraicos `opt<T>` / `res<T>`, 14 operaciones de strings/JSON (`str_trim/lower/replace/slice/to_i64`, `json_get`), `map<K,V>`, pipelines `(-> ...)` y **compilador puro en Python a bytecode WebAssembly `.wasm` (`93–581 B`, 0 compiladores externos)** ejecutable en navegadores, Node.js (`0.5–1.1 ms`) y Cloudflare Workers.
-- **Superpoderes Formales a `$0` (`38` acciones MCP / `27` en nube):** **Auditor Seguridad + Flujo de Secretos (Taint) + Complejidad Big-O** (`security_audit`), **Demostrador Z3 de Equivalencia entre Lenguajes** (`prove_equiv`: Python ↔ Rust/TS/C en ~2 ms o contraejemplo exacto), **Sintetizador Z3 de Tests** (`auto_test_gen`: `MKIR`/`pytest`/`vitest`/`Rust`), **Runtime Serverless `<0.3 ms`** (`eval_fn`), **Compositor SHA-256** (`compose`) y **Generador de Micro-Proyectos** (`scaffold`) con **8 puentes host** (`fastapi`, `express_ts`, `cloudflare_worker`, `nextjs_api`, `mcp_server`, `pyo3_rust`, `cli_app`, `python_sdk`).
-- **32 Kernels Z3 + Sintaxis BPE + Velocidad CPU/GPU medida:** **32/32 kernels** en 6 dominios (ML/Tensores, Finanzas/Riesgo, Reglas de Negocio/APIs, Strings/JSON, Option/Result, SIMD), sintaxis BPE-compacta con menos tokens `cl100k_base` que TS (`-4.3%`) hasta C11 (`-38.7%`), pool CPU multihilo **AVX-512/AVX2+FMA** más rápido que NumPy OpenBLAS (`5.58×` en `N=100k`, `2.94×` en `N=1M`, `1.06×` en `N=5M`) y **CUDA `sm_89`** (`535.8 GB/s`).
+### 7. MKIR v4.5 — Lenguaje IA + Superpoderes Formales + Higgsfield Studio (Imagen/Video) + Proyectos Profesionales (10 Dominios)
+- **Higgsfield Image & Video Studio a `$0` créditos (`higgsfield_plan`, `higgsfield_validate`, skills `higgsfield-image-pro` & `higgsfield-video-director`):** Compila briefs en prompts cinematográficos/fotográficos profesionales, storyboards con continuidad por `job_id`, lotes `1–12`, GIF/SVG nativo (`gpt_image_2_6`), Genjutsu (`hf_mult_motion_control` y `hf_mult_replace_object`), Kling 3.0 `motion_control`, lipsync `sync_so`, Ads Studio, AI Influencer, Audio/SFX, Editing Room, `/3d-jutsu` y `virality_predictor` + **validador preflight `$0`** que bloquea errores de esquema antes de gastar créditos.
+- **Arquitecto Universal de Proyectos Profesionales (`pro_project`, `pro_blueprints`, skill `pro-project-architect`):** Crea repositorios completos verificados en **1 llamada (`$0`)** para **10 dominios reales** (`saas_fullstack`, `ai_agent_platform`, `ecommerce_store`, `fintech_risk_engine`, `mobile_crossplatform`, `creative_media_campaign`, `realtime_game_or_3d`, `data_ml_pipeline`, `enterprise_api_microservice`, `cli_or_extension`) con núcleo Z3 SMT enlazado por SHA-256, `SECURITY_AND_COMPLEXITY.json`, certificado `.mkp.json`, WebAssembly `.wasm`, puente host, `Dockerfile`, GitHub Actions CI, `ARCHITECTURE.md` y plan audiovisual Higgsfield integrado.
+- **Superpoderes Formales (`42` acciones MCP / `31` en nube · `34` kernels Z3):** `opt<T>`/`res<T>`, 14 ops strings/JSON, pipelines `(->)`, compilador puro a `.wasm` (`93–581 B`), `security_audit` (Seguridad+Secretos+Big-O), `prove_equiv` (Z3 Python↔Rust/TS/C en ~2 ms), `auto_test_gen`, `eval_fn` (`<0.3 ms`), `compose`, `scaffold`, 8 puentes host, pool CPU AVX-512 (`5.58×` en 100k, `2.94×` en 1M vs OpenBLAS) y CUDA `sm_89` (`535.8 GB/s`).
 
 ---
 
@@ -113,8 +113,8 @@ mekia router classify "tu tarea"   # Simular clasificacion, modelo, esfuerzo y a
 mekia router mode eco              # Cambiar preset: eco | balanced | quality | local_only
 mekia router apply                 # Re-aplicar reglas T0->T5, perfiles Codex y subagentes Claude
 
-# Skills Adaptativas (45 skills SKILL.md listas + auto-aprendizaje de tareas repetitivas)
-mekia skills list                  # Ver las 45+ skills integradas (matemáticas T0, login/UI, web, docs, GitHub, DevOps...)
+# Skills Adaptativas (49+ skills SKILL.md listas: matemáticas T0, Higgsfield Imagen/Video, Proyectos Pro, MKIR v4.5...)
+mekia skills list                  # Ver las 49+ skills integradas (matemáticas T0, Higgsfield, proyectos pro, login/UI, DevOps...)
 mekia skills match "crear login"   # Comprobar qué skill encaja y si pide confirmación
 mekia skills run math-calculus-advanced "integral de 0 a pi de sin(x)"   # Ejecutar skill determinista T0 ($0)
 mekia skills learn --scan-history  # Detectar tareas repetitivas en tu historial y proponer nuevas skills
