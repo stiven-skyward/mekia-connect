@@ -79,10 +79,10 @@ Monochrome agentic workbench with **18 native tools** (workspace explorer, live 
 - **11-Language Polyglot Shield (`< 5 ms`, `0` tokens):** deterministic static security & bug audit for Python, TypeScript, JavaScript, Rust, C, C++, Go, C#, SQL, Bash, and PowerShell + Atomic Snapshot/Undo + `mekia guard install`.
 - **Cross-IDE Collective Brain & DLP Proxy:** ONNX MiniLM-L12 (384-dim) embeddings, multi-IDE corroborations, `▲`/`▼` community voting, outbound secret redaction, spend-loop detection, failover, and FinOps.
 
-### 5. MKIR v3.0 — Autonomous AI Language (BPE-Compact + Tier-0 `<1 ms` + Multicore AVX-512 > OpenBLAS + Z3 + Bridges)
-- **Zero-human-intervention autonomous adoption:** any AI discovers MKIR v3.0 via `https://metakronlabs.com/.well-known/mkir.json`, `https://metakronlabs.com/mkir-spec.md`, remote/local MCP (`mekia_lang`, **30 actions**), or `POST /v1/lang/auto_solve`, solving in **1 call** from code (`MKIR/Python/TS/Rust/C`) or natural intent via the **Z3-verified Stdlib** (`<2 ms`, `$0`, now including `matmul`, `conv1d`, `softmax`, `prefix_sum`, and `map<K,V>`/`str`).
-- **`<1 ms` auto-repair + instant Tier-0 VM + BPE-compact syntax:** `auto_fix` repairs parentheses, `let` bindings, `i64/f64` literals, and omitted parameters in `<1 ms` (lifting 1-pass LLM success toward 100%) and reports `cegis_repairs` + `repair_feedback`; `run_fast` runs micro-scripts in `<1 ms` with `0.0 ms` compile time; BPE-compact syntax (`a:f64[]`, `a[i]`, `m[r,c,cols]`, `a.len`, `@fn`) uses fewer exact `cl100k_base` tokens than TypeScript (`-4.3%`), C++20 (`-11.0%`), Rust (`-16.3%`), CUDA (`-26.9%`), Python (`-35.7%`), and C11 (`-38.7%`).
-- **Measured hardware performance + production host bridges (`$0`):** lock-free multicore CPU **LLVM AVX-512/AVX2+FMA** pool faster than NumPy OpenBLAS even without a GPU (`12.0 µs` / **5.58×** at `N=100k`, `29.6 µs` / **2.94×** at `N=1M`, **1.06×** at `N=5M`) plus **NVIDIA CUDA `sm_89`** (`535.8 GB/s` on RTX 4070), **HashMap + Strings + `fastapi`/`express_ts`/`pyo3_rust`/`python_sdk` Bridges**, replayable **SMT-LIB2** proof certificates, **CEGIS**, and deterministic **10-target translation (`$0`)**.
+### 5. MKIR v4.0 — Autonomous AI Language with Formal Superpowers (WASM + Security/Big-O + Z3 Equiv + 8 Bridges + 32 Kernels)
+- **Full-Stack Zero-Crash Domain + Pure WebAssembly (`.wasm`) Compiler:** algebraic `opt<T>` / `res<T>`, 14 string/JSON ops (`str_trim/lower/replace/slice/to_i64`, `json_get`), `map<K,V>`, `(-> ...)` pipelines, and a **pure-Python binary WebAssembly `.wasm` compiler (`93–581 B`, zero external compilers)** executing in browsers, Node.js (`0.5–1.1 ms`), and Cloudflare Workers.
+- **Formal Superpowers at `$0` (`38` MCP / `27` cloud-safe actions):** **Security + Secret-Taint + Big-O Complexity Auditor** (`security_audit`), **Z3 Cross-Language Equivalence Prover** (`prove_equiv`: Python ↔ Rust/TS/C in ~2 ms or exact counterexample), **Z3 Edge-Case Test Synthesizer** (`auto_test_gen`: `MKIR`/`pytest`/`vitest`/`Rust`), **`<0.3 ms` Serverless Runtime** (`eval_fn`), **SHA-256 Module Composer** (`compose`), and **1-Call Verified Project Scaffolder** (`scaffold`) with **8 host bridges** (`fastapi`, `express_ts`, `cloudflare_worker`, `nextjs_api`, `mcp_server`, `pyo3_rust`, `cli_app`, `python_sdk`).
+- **32 Z3 Stdlib Kernels + BPE Compact + Measured CPU/GPU Speed:** **32/32 kernels** across 6 domains (ML/Tensors, Finance/Risk, APIs/Business, Strings/JSON, Option/Result, SIMD), BPE-compact syntax using fewer `cl100k_base` tokens than TS (`-4.3%`) through C11 (`-38.7%`), multicore CPU **AVX-512/AVX2+FMA** pool beating NumPy OpenBLAS (`5.58×` at `N=100k`, `2.94×` at `N=1M`, `1.06×` at `N=5M`), and **CUDA `sm_89`** (`535.8 GB/s`).
 
 ---
 
@@ -121,14 +121,15 @@ mekia skills export --ide all      # Export SKILL.md files to Antigravity, Claud
 mekia skills evolve                # Incremental evolution (triggers, lessons, tier-down, T0 compilation; also runs automatically every 15 min)
 mekia skills history <slug>        # Inspect version & maturity history (L0..L3) for a skill
 mekia skills rollback <slug>       # Roll back a skill to its previous stable version
-mekia lang auto-solve --intent "matmul" --to rust       # 1-call autonomous MKIR v3.0 (Z3 2D ML Stdlib -> Rust at $0)
-mekia lang run ml_matrix_kernels --fast                 # Instant Tier-0 VM (<1 ms cold, 0 ms compile)
-mekia lang bpe ml_matrix_kernels                        # Emit BPE-compact syntax (identical canonical SHA-256)
-mekia lang bridge parallel_simd_dot --framework fastapi # Generate FastAPI/Express/PyO3/SDK host bridge at $0
-mekia lang evolve --fuzz 16                             # Autonomous evolution: differential fuzzing + Z3 rules + 0 regressions
-mekia lang verify parallel_simd_dot --strict            # Formal Z3 SMT verification for MKIR v3.0
-mekia lang cegis my_kernel.py --from python             # Lifter + counterexample-guided CEGIS auto-repair ($0)
-mekia lang bench parallel_simd_dot par_dot --n 1000000 --gpu  # Multicore CPU AVX-512 (> OpenBLAS) + CUDA GPU benchmark
+mekia lang auto-solve --intent "matmul" --to wasm       # 1-call MKIR v4.0 (Z3 Stdlib -> pure WebAssembly .wasm at $0)
+mekia lang wasm ml_matrix_kernels --verify-node         # Compile to pure .wasm (0 external tools) & verify in Node.js
+mekia lang audit binary_search                          # Formal Security + Secret Taint + Big-O complexity audit
+mekia lang equiv legacy.py rewrite.rs --lang-a python --lang-b rust  # Z3 cross-language equivalence proof
+mekia lang gentests clamp_and_div --framework pytest    # Z3-synthesized boundary & branch test generator
+mekia lang eval ml_matrix_kernels matmul_cell --args '[[1,2,3,4],[5,6,7,8],2,2,2,0,1]'  # <0.3 ms serverless eval
+mekia lang scaffold parallel_simd_dot --framework mcp_server --to rust --out-dir ./my_mcp  # Full verified project
+mekia lang bridge parallel_simd_dot --to cloudflare_worker  # 8 bridges: FastAPI/Cloudflare/NextJS/MCP/Express/PyO3/CLI
+mekia lang bench parallel_simd_dot par_dot --n 1000000 --gpu  # Multicore CPU AVX-512 (> OpenBLAS) + CUDA GPU bench
 mekia local-model                  # Show endpoints, status & setup guide for all 8 IDEs
 mekia local-model enable claude    # Persist mekia-qwen-4-local in ~/.claude/settings.json
 mekia studio                       # Open MEKIA Studio GUI at http://127.0.0.1:8788/
