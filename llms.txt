@@ -1,4 +1,4 @@
-# Metakron Labs — MEKIA v1.4 Public Alpha (`mekia-connect` 1.4.0a15)
+# Metakron Labs — MEKIA v1.4 Public Alpha (`mekia-connect` 1.4.0a16)
 
 > Sovereign local-first AI workbench (MEKIA Studio GUI with Multi-Role Orchestration, BYOK Vault, Outbound DLP, and Automatic Real-Time Web Search), selectable local model `mekia-qwen-4-local` ($0) across 8 AI editors, native Windows + Linux x86_64 CPU/CUDA binaries, -79.6% compact MCP gateway, strict RAG over a 42,890+ compiler-verified bilingual Living Library (ES/EN), and 11-language Polyglot Shield.
 
@@ -48,12 +48,13 @@ The local Hub (`http://127.0.0.1:8788`) serves **`mekia-qwen-4-local`** (and `me
 - **Compact Lazy-Load MCP (-79.6% token overhead):** Exposes 3 root tools (`mekia_consult`, `mekia_absorb`, `mekia_tools`) and unlocks all 18 specialized tools on demand across 8 IDEs.
 - **Bilingual Living Library (48,899+ verified entries, <15 ms FTS5):** Compiler-verified skills across 8 languages (Python, Rust, C, C++, TypeScript, JavaScript, C#, SQL), Logos Knowledge Graph (97,524 concepts & relations), sleep MDL abstractions, and Multi-IDE Collective Brain. Expanded automatically every week via a bounded AWS EventBridge Scheduler -> ECS Fargate Spot worker (Logos, Cortex Python/C/SQL, MDL sleep consolidation, incremental FTS5 sync, and pre-translation) with monotonic non-regression guards and `prev/` snapshot backups.
 - **Polyglot Shield (11 languages) + Outbound DLP Proxy + Snapshot/Undo + Git Guard:** Offline AST/regex security & bug audit in <5 ms, automatic secret/API-key redaction before touching cloud LLMs, and atomic file rollback.
+- **MKIR v1.0 — AI-Native Verified Programming Language (`mekia_lang`, `mekia lang`, Studio `MKIR` Playground):** Dual canonical prefix `.mk` (-33% to -43% fewer tokens than Rust) + SHA-256 binary `.mkb`, Microsoft Z3 SMT formal verification (div/0, bounds, termination `dec`, array `forall`, replayable SMT-LIB2 `.mkp.json` certificates), Z3-validated FMA/DCE optimizer, native LLVM AVX-512/AVX2+FMA (11.97 µs/op at N=100k, 7.36× vs NumPy BLAS) + NVIDIA CUDA `sm_89` warp-shuffle kernels (29.86 µs/op, 535.8 GB/s on RTX 4070 at N=1M), bidirectional Lifter (Python/TypeScript/Rust/C -> MKIR), counterexample-guided CEGIS auto-repair, and deterministic 10-target translation ($0) to Rust, C11, C++20, CUDA, Go, Python, TypeScript, LLVM IR, x86-64 ASM, and ES/EN natural language.
 
 ## Endpoints
 
 - Streamable HTTP MCP (Compact Mode): `https://api.metakronlabs.com/mcp?mode=compact`
 - OpenAI-compatible & Anthropic-compatible Cloud APIs: `https://api.metakronlabs.com`
-- Local Model Server & MEKIA Studio Hub: `http://127.0.0.1:8788` (`/v1/models`, `/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/v1/messages/count_tokens`, `/api/tags`, `/api/local-model/setup`, `/api/studio/roles`, `/api/studio/providers`, `/api/studio/chat`, `/api/studio/artifacts`)
+- Local Model Server & MEKIA Studio Hub: `http://127.0.0.1:8788` (`/v1/models`, `/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/v1/messages/count_tokens`, `/api/tags`, `/api/local-model/setup`, `/api/studio/roles`, `/api/studio/providers`, `/api/studio/chat`, `/api/studio/artifacts`, `/api/studio/lang/*`)
 
 ## Transparent Pricing
 
