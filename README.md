@@ -82,6 +82,12 @@ Aprovecha **todos los modelos y niveles de esfuerzo** de tu suscripción (Claude
 - **Cerebro Colectivo Multi-IDE:** embeddings ONNX MiniLM-L12 (384-dim), corroboraciones multi-IDE, votación `▲`/`▼`, filtro DLP/anti-inyección y cuarentena automática.
 - **Proxy Transparente OpenAI / Anthropic (`127.0.0.1:8788`):** redacción DLP saliente de API keys/JWTs/secretos, compresión de logs, detección de bucles, failover y FinOps.
 
+### 7. MKIR v1.0 — Lenguaje Nativo para IAs (Z3 SMT + AVX-512 + CUDA `sm_89` + Lifter + CEGIS)
+- **Representación dual sin ambigüedad:** texto canónico prefijo `.mk` (**-33% a -43% menos tokens que Rust**) + binario `.mkb` con verificación criptográfica `SHA-256`, `fma`, paralelismo puro libre de carreras `(par_sum ...)` y cuantificadores `(forall ...)` sobre arreglos.
+- **Verificación formal Z3 + Certificados SMT-LIB2 (`.mkp.json`):** demuestra `div/0`, límites de arreglos (`get_unchecked` seguro), dominio matemático, invariantes y terminación, con re-verificación independiente en un solver Z3 limpio (`mekia lang cert --verify-replay`).
+- **Rendimiento nativo medido:** **LLVM AVX-512/AVX2+FMA** (`11.97 µs/op` en `N=100,000`, **7.36× más rápido que NumPy BLAS** y **277× vs Python**) y **NVIDIA CUDA `sm_89`** (`29.86 µs/op`, **535.8 GB/s** en RTX 4070 para `N=1,000,000`).
+- **Lifter bidireccional + CEGIS + 10 destinos a `$0`:** levanta código Python/TypeScript/Rust/C a MKIR, detecta y auto-repara bugs desde contraejemplos Z3 (`mekia lang cegis`), traduce a **Rust, C11, C++20, CUDA, Go, Python, TypeScript, LLVM IR, ASM x86-64 y ES/EN**, y cuenta con **Playground interactivo** en la pestaña **MKIR** de MEKIA Studio y 20 acciones MCP en `mekia_lang`.
+
 ---
 
 ## Precios transparentes
@@ -118,6 +124,10 @@ mekia skills import-github <url>   # Importar SKILL.md desde GitHub (solo GET, s
 mekia skills export --ide all      # Exportar SKILL.md a Antigravity, Claude Code, Codex, Cursor, OpenCode, Windsurf y VS Code
 mekia skills evolve                # Evolución incremental (triggers, lecciones, bajada de tier, compilación T0; también corre automático cada 15 min)
 mekia skills history <slug>        # Ver historial de versiones y madurez (L0..L3) de una skill
+mekia lang verify parallel_simd_dot --strict   # Verificación formal Z3 SMT de MKIR v1.0
+mekia lang cegis mi_codigo.py --from python    # Lifter + auto-reparación CEGIS desde contraejemplos ($0)
+mekia lang translate parallel_simd_dot --to cuda  # Traducir a 10 destinos (rust|c11|cpp20|cuda|go|py|ts|es|en)
+mekia lang bench parallel_simd_dot par_dot --n 1000000 --gpu  # Benchmark AVX-512 + CUDA vs NumPy/Node/Python
 mekia skills rollback <slug>       # Revertir una skill a su versión estable anterior
 mekia local-model                  # Ver endpoints, estado y guía para usar mekia-qwen-4-local en los 8 IDEs
 mekia local-model enable claude    # Fijar mekia-qwen-4-local de forma permanente en ~/.claude/settings.json
