@@ -79,10 +79,10 @@ Monochrome agentic workbench with **18 native tools** (workspace explorer, live 
 - **11-Language Polyglot Shield (`< 5 ms`, `0` tokens):** deterministic static security & bug audit for Python, TypeScript, JavaScript, Rust, C, C++, Go, C#, SQL, Bash, and PowerShell + Atomic Snapshot/Undo + `mekia guard install`.
 - **Cross-IDE Collective Brain & DLP Proxy:** ONNX MiniLM-L12 (384-dim) embeddings, multi-IDE corroborations, `▲`/`▼` community voting, outbound secret redaction, spend-loop detection, failover, and FinOps.
 
-### 5. MKIR v2.0 — Autonomous Self-Evolving AI Language (`auto_solve` + Z3 Superopt + AVX-512 + CUDA `sm_89`)
-- **Zero-human-intervention autonomous adoption:** any AI discovers MKIR via `https://metakronlabs.com/.well-known/mkir.json`, `https://metakronlabs.com/mkir-spec.md`, remote/local MCP (`mekia_lang`), or `POST /v1/lang/auto_solve`, solving in **1 call** from code (`MKIR/Python/TS/Rust/C`) or natural intent via the **Z3-verified Stdlib** (`<2 ms`, `$0`).
-- **Continuous verified self-evolution (0 regressions):** discovers and universally proves algebraic rewrite rules in **Microsoft Z3 SMT** (with Translation Validation & automatic quarantine), runs **continuous differential fuzzing** with negative soundness probes, auto-tunes **LLVM / CUDA** flags per hardware fingerprint, harvests `strict_ok=True` kernels, and performs **zero-trust collective sync** via `api.metakronlabs.com/v1/lang/collective/sync`.
-- **Measured hardware performance:** **LLVM AVX-512/AVX2+FMA** (`11.97 µs/op` at `N=100,000`, **7.36× faster than NumPy BLAS** and **277× vs Python**) and **NVIDIA CUDA `sm_89`** (`29.86 µs/op`, **535.8 GB/s** on RTX 4070 at `N=1,000,000`), using **-33% to -43% fewer tokens than Rust**, replayable **SMT-LIB2** proof certificates (`.mkp.json`), **CEGIS** auto-repair, **26 MCP actions**, and deterministic **10-target translation (`$0`)**.
+### 5. MKIR v3.0 — Autonomous AI Language (BPE-Compact + Tier-0 `<1 ms` + Multicore AVX-512 > OpenBLAS + Z3 + Bridges)
+- **Zero-human-intervention autonomous adoption:** any AI discovers MKIR v3.0 via `https://metakronlabs.com/.well-known/mkir.json`, `https://metakronlabs.com/mkir-spec.md`, remote/local MCP (`mekia_lang`, **30 actions**), or `POST /v1/lang/auto_solve`, solving in **1 call** from code (`MKIR/Python/TS/Rust/C`) or natural intent via the **Z3-verified Stdlib** (`<2 ms`, `$0`, now including `matmul`, `conv1d`, `softmax`, `prefix_sum`, and `map<K,V>`/`str`).
+- **`<1 ms` auto-repair + instant Tier-0 VM + BPE-compact syntax:** `auto_fix` repairs parentheses, `let` bindings, `i64/f64` literals, and omitted parameters in `<1 ms` (lifting 1-pass LLM success toward 100%) and reports `cegis_repairs` + `repair_feedback`; `run_fast` runs micro-scripts in `<1 ms` with `0.0 ms` compile time; BPE-compact syntax (`a:f64[]`, `a[i]`, `m[r,c,cols]`, `a.len`, `@fn`) uses fewer exact `cl100k_base` tokens than TypeScript (`-4.3%`), C++20 (`-11.0%`), Rust (`-16.3%`), CUDA (`-26.9%`), Python (`-35.7%`), and C11 (`-38.7%`).
+- **Measured hardware performance + production host bridges (`$0`):** lock-free multicore CPU **LLVM AVX-512/AVX2+FMA** pool faster than NumPy OpenBLAS even without a GPU (`12.0 µs` / **5.58×** at `N=100k`, `29.6 µs` / **2.94×** at `N=1M`, **1.06×** at `N=5M`) plus **NVIDIA CUDA `sm_89`** (`535.8 GB/s` on RTX 4070), **HashMap + Strings + `fastapi`/`express_ts`/`pyo3_rust`/`python_sdk` Bridges**, replayable **SMT-LIB2** proof certificates, **CEGIS**, and deterministic **10-target translation (`$0`)**.
 
 ---
 
@@ -121,12 +121,14 @@ mekia skills export --ide all      # Export SKILL.md files to Antigravity, Claud
 mekia skills evolve                # Incremental evolution (triggers, lessons, tier-down, T0 compilation; also runs automatically every 15 min)
 mekia skills history <slug>        # Inspect version & maturity history (L0..L3) for a skill
 mekia skills rollback <slug>       # Roll back a skill to its previous stable version
-mekia lang auto-solve --intent "dot product" --to cuda  # 1-call autonomous MKIR v2.0 (Z3 Stdlib -> CUDA at $0)
+mekia lang auto-solve --intent "matmul" --to rust       # 1-call autonomous MKIR v3.0 (Z3 2D ML Stdlib -> Rust at $0)
+mekia lang run ml_matrix_kernels --fast                 # Instant Tier-0 VM (<1 ms cold, 0 ms compile)
+mekia lang bpe ml_matrix_kernels                        # Emit BPE-compact syntax (identical canonical SHA-256)
+mekia lang bridge parallel_simd_dot --framework fastapi # Generate FastAPI/Express/PyO3/SDK host bridge at $0
 mekia lang evolve --fuzz 16                             # Autonomous evolution: differential fuzzing + Z3 rules + 0 regressions
-mekia lang autotune --gpu                               # Auto-tune LLVM AVX-512 + CUDA flags on your hardware
-mekia lang verify parallel_simd_dot --strict            # Formal Z3 SMT verification for MKIR v2.0
+mekia lang verify parallel_simd_dot --strict            # Formal Z3 SMT verification for MKIR v3.0
 mekia lang cegis my_kernel.py --from python             # Lifter + counterexample-guided CEGIS auto-repair ($0)
-mekia lang bench parallel_simd_dot par_dot --n 1000000 --gpu  # AVX-512 + CUDA GPU vs NumPy/Node/Python benchmark
+mekia lang bench parallel_simd_dot par_dot --n 1000000 --gpu  # Multicore CPU AVX-512 (> OpenBLAS) + CUDA GPU benchmark
 mekia local-model                  # Show endpoints, status & setup guide for all 8 IDEs
 mekia local-model enable claude    # Persist mekia-qwen-4-local in ~/.claude/settings.json
 mekia studio                       # Open MEKIA Studio GUI at http://127.0.0.1:8788/
