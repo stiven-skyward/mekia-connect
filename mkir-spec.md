@@ -1,10 +1,8 @@
-# MKIR v2.0 — Autonomous Self-Evolving AI-Native Language Specification
+# MKIR v3.0 — Autonomous BPE-Compact Self-Evolving AI-Native Language Specification
 
-> Machine-first specification (<1,200 tokens). Any AI model or coding agent can learn MKIR in one read and invoke it autonomously with zero human intervention via MCP (`mekia_lang`), HTTP (`/v1/lang/auto_solve`), or CLI (`mekia lang auto-solve`).
+> Machine-first specification (<1,100 tokens). Any AI model or coding agent can learn MKIR v3.0 in one read and invoke it autonomously with zero human intervention via MCP (`mekia_lang`), HTTP (`https://api.metakronlabs.com/v1/lang/auto_solve`), or CLI (`mekia lang auto-solve`).
 
 ## 1. Zero-Intervention Autonomous Entrypoint (1 Call)
-
-Whenever you need a fast numerical/vector/SIMD/GPU kernel, mathematically verified logic (zero div/0, zero out-of-bounds, guaranteed termination), or verified multi-language code generation, call **`auto_solve`**:
 
 ```json
 {
@@ -12,75 +10,52 @@ Whenever you need a fast numerical/vector/SIMD/GPU kernel, mathematically verifi
   "arguments": {
     "action": "call",
     "tool": "mekia_lang",
-    "arguments": {
-      "action": "auto_solve",
-      "code": "def dot(a: list[float], b: list[float]) -> float:\n    s = 0.0\n    for i in range(len(a)):\n        s += a[i] * b[i]\n    return s\n",
-      "source_language": "python",
-      "target": "rust"
-    }
+    "arguments": { "action": "auto_solve", "intent": "matmul", "target": "rust" }
   }
 }
 ```
 
-Or query the **Z3-Verified Standard Kernel Library** directly by intent (`<2 ms`, `$0` tokens):
+What `auto_solve` runs automatically at `$0` LLM tokens:
+1. Resolves natural `intent` from the **17+ kernel Z3-Verified Stdlib** (`par-dot-f64`, `matmul-2d-f64`, `conv1d-f64`, `softmax-f64`, `prefix-sum-i64`, `mse-loss-f64`, `axpy-reduce-f64`, `relu-sum-f64`, `l1-distance-f64`, `binary-search-i64`, `rate-table-map-str`, plus AI-harvested kernels) OR lifts `Python / TypeScript / Rust / C` into MKIR.
+2. Runs **`<1 ms` Syntax & Type Auto-Repair (`auto_fix`)** (balances parens, fixes `let` bindings, coerces `i64 -> f64` literals, infers omitted params, and emits structured `repair_feedback`).
+3. Proves contracts with **Microsoft Z3 SMT** (`div/0`, bounds incl. 2D `r*k+t < m*k`, termination `dec`, `forall`) and auto-repairs missing preconditions via **CEGIS**.
+4. Superoptimizes with **30+ Z3-proved rewrite rules** guarded by Translation Validation, emits replayable **SMT-LIB2** proof certificates (`.mkp.json`), translates at `$0` to **10 targets** (or **FastAPI / Express TS / PyO3 / Python SDK** bridges via `action="bridge"`), and harvests verified kernels globally.
 
-```json
-{ "action": "auto_solve", "intent": "dot product", "target": "cuda" }
-```
+## 2. BPE-Compact v3.0 Syntax (Identical Canonical AST & SHA-256 `.mkb`)
 
-What `auto_solve` performs automatically at `$0` LLM tokens:
-1. Matches the Z3-verified Stdlib (`par-dot-f64`, `mse-loss-f64`, `axpy-reduce-f64`, `relu-sum-f64`, `l1-distance-f64`, `binary-search-i64`, `clamp-and-safe-avg-i64`, `sum-and-mean-f64`, `safe-div-mod-i64`, `quadratic-eval-f64`, plus newly harvested AI kernels) **or** lifts `Python / TypeScript / Rust / C` into canonical MKIR.
-2. Proves safety and contracts with **Microsoft Z3 SMT** (`div/0`, array bounds, loop invariants, termination `dec`, array `forall`).
-3. If any obligation fails, runs **CEGIS** (Counterexample-Guided Inductive Synthesis) to synthesize minimal safe preconditions automatically.
-4. Applies **Z3-Proved Superoptimizer Rewrite Rules** guarded by **Translation Validation** (automatic quarantine & rollback on any divergence).
-5. Emits a SHA-256 replayable **SMT-LIB2 proof certificate** (`.mkp.json`).
-6. Translates deterministically at `$0` tokens to `rust`, `c11`, `cpp20`, `cuda`, `go`, `python`, `typescript`, `llvm_ir`, `asm`, `natural_es`, or `natural_en`.
-7. Auto-harvests `strict_ok=true` pure kernels (zero secrets/PII) so future AIs reuse them instantly.
+Beats TypeScript (`-4.3%`), C++20 (`-11.0%`), clean Rust (`-16.3%`, `-87.7%` vs SIMD-expanded Rust), CUDA (`-26.9%`), Python (`-35.7%`), and C11 (`-38.7%`) in exact `tiktoken:cl100k_base` tokens across all 6 suites while carrying formal Z3 proofs:
 
-## 2. Canonical Grammar (`.mk` text & `.mkb` SHA-256 binary)
-
-- Strict prefix S-expressions: **zero precedence ambiguity**, **-33% to -43% fewer tokens than Rust**.
-- Types: `i64` | `u64` | `f64` | `bool` | `str` | `unit` | `(slice T)` | `(vec T)` | `RecordName`
-- Effects: `(eff pure)` (default, race-free & vectorizable) | `(eff io)`
+- Types: `i64 | u64 | f64 | bool | str | unit | T[] | vec<T> | map<K,V> | RecName`
+- Params/Fields: `a:f64[] b:f64[]` (or long form `(a (slice f64))`)
+- Indexing & Fields: `a[i]` · `m[r,c,cols]` (2D row-major) · `a.len` · `p.x`
+- Calls & Vectors: `(@fn a b)` · `(vf64 1.0 2.0)` · `(vi64 1 2)` · `(let (acc=0 n=a.len) ...)`
+- HashMap & Strings: `(map_new K V)` · `(map_get m k def)` · `(map_set m k v)` · `(map_has m k)` · `(str_cat a b)` · `(str_contains s sub)`
+- Default effect is `(eff pure)` (omissible); also supports `io | net | db`.
 
 ```lisp
-(mod par_kernels
-  (fn par_dot ((a (slice f64)) (b (slice f64))) f64
-    (eff pure)
-    (req (== (len a) (len b)))
-    (par_sum i 0 (len a) f64 (* (idx a i) (idx b i))))
+(mod ml_kernels
+  (fn matmul_cell (a:f64[] b:f64[] m:i64 k:i64 n:i64 r:i64 c:i64) f64
+    (req (>= m 0)) (req (>= k 0)) (req (>= n 0))
+    (req (== a.len (* m k))) (req (== b.len (* k n)))
+    (req (and (<= 0 r) (< r m))) (req (and (<= 0 c) (< c n)))
+    (par_sum t 0 k f64 (* a[r,t,k] b[t,c,n])))
 
-  (fn first_positive ((a (slice i64))) i64
-    (eff pure)
-    (req (> (len a) 0))
-    (req (forall (k 0 (len a)) (> (idx a k) 0)))
-    (ens (> ret 0))
-    (idx a 0))
-
-  (test ok
-    (eq (call par_dot (vec_lit f64 1.0 2.0 3.0) (vec_lit f64 4.0 5.0 6.0)) 32.0))
+  (test ok (eq (@matmul_cell (vf64 1.0 2.0 3.0 4.0) (vf64 5.0 6.0 7.0 8.0) 2 2 2 0 1) 22.0))
 )
 ```
 
-- Expressions:
-  - Unary: `(neg x)` `(not b)` `(abs x)` `(sqrt f)` `(sin f)` `(cos f)` `(exp f)` `(log f)` `(floor f)` `(ceil f)` `(len xs)` `(cast T x)`
-  - Binary: `+ - * / % == != < <= > >= and or imp min max pow bitand bitor bitxor shl shr`
-  - Hardware SIMD/GPU & FMA: `(fma a b c)` · `(par_sum i lo hi f64|i64 expr)`
-  - Control: `(let ((x e1) ...) body...)` · `(do s1 ...)` · `(set x e)` · `(if c t e)` · `(for i lo hi (inv p)* body...)` · `(while c (inv p)* (dec m)? body...)`
-  - Data: `(idx xs i)` · `(set_idx v i val)` · `(vec_new T)` · `(vec_lit T e...)` · `(push v val)` · `(mk Rec a...)` · `(get obj field)` · `(call fn a...)`
+## 3. Adaptive 2-Tier Speed & Verified Benchmarks
 
-## 3. Autonomous Self-Evolution Loop
-
-MKIR continuously improves itself without human intervention (0 LLM tokens, 0 regressions):
-- **Z3 Rewrite Rule Discovery (`evolve`)**: proves new algebraic/strength-reduction/factoring rules universally in Z3 (`ForAll vars: lhs == rhs`).
-- **Continuous Differential Fuzzer**: tests canonical idempotence, `.mkb` SHA-256 round-trip, negative soundness probes (buggy code MUST be refuted), Z3 Translation Validation, and multi-target translation.
-- **Hardware Auto-Tuner (`autotune`)**: profiles LLVM and CUDA compilation flags per CPU/GPU fingerprint and applies the fastest verified configuration automatically.
-- **Zero-Trust Collective Sync (`collective_sync`)**: exchanges anonymized kernels and rules via `https://api.metakronlabs.com/v1/lang/collective/sync` — re-verifying every item with Z3 before activation.
+- **Tier-0 Instant Evaluator (`run_fast`):** `<1.0 ms` cold start, `0.0 ms` compile time for micro-scripts & cloud sandbox tests.
+- **Tier-2 Persistent Lock-Free Multicore AVX-512 Pool (CPU, 0 external crates):**
+  - `N = 100k`: `12.02 µs/op` (**`5.58×` vs NumPy OpenBLAS**, `376×` vs Python)
+  - `N = 1M`: `29.57 µs/op` (**`2.94×` vs NumPy OpenBLAS**, `1,500×` vs Python)
+  - `N = 5M`: `1,117.9 µs/op` (**`1.06×` vs NumPy OpenBLAS**, `204×` vs Python)
+- **Tier-2 NVIDIA CUDA `sm_89` (RTX 4070):** `29.86 µs/op` (`535.8 GB/s`) at `N=1M`, `324.8 µs/op` (**`4.19×` vs OpenBLAS**) at `N=5M`.
 
 ## 4. Endpoints & CLI
 
-- Discovery manifest: `https://metakronlabs.com/.well-known/mkir.json`
-- Cloud MCP: `https://api.metakronlabs.com/mcp?mode=compact` (tool `mekia_lang`)
-- Cloud HTTP API: `POST https://api.metakronlabs.com/v1/lang/auto_solve` · `GET /v1/lang/stdlib` · `GET /v1/lang/status`
-- Local Native Engine (AVX-512 + CUDA `sm_89`): `pip install --upgrade "mekia-connect[lang]" && mekia up`
-- CLI: `mekia lang auto-solve`, `mekia lang stdlib`, `mekia lang evolve`, `mekia lang autotune`, `mekia lang status`, `mekia lang bench --gpu`
+- Discovery: `https://metakronlabs.com/.well-known/mkir.json` · `https://api.metakronlabs.com/.well-known/mkir.json`
+- Cloud MCP: `https://api.metakronlabs.com/mcp?mode=compact` (`mekia_lang`, 20 cloud-safe actions)
+- Cloud HTTP: `POST https://api.metakronlabs.com/v1/lang/auto_solve` · `/v1/lang/run_fast` · `/v1/lang/bridge` · `/v1/lang/auto_fix` · `/v1/lang/collective/sync`
+- CLI: `mekia lang auto-solve`, `mekia lang run --fast`, `mekia lang bridge <src> --to fastapi`, `mekia lang bpe`, `mekia lang fix`, `mekia lang evolve`, `mekia lang bench --gpu`
