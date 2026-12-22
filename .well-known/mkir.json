@@ -105,5 +105,35 @@
     "mcp_server",
     "cli_app"
   ],
-  "install_local_native": "pip install --upgrade mekia-connect && mekia up"
+  "supported_targets": [
+    "rust",
+    "rust_nostd",
+    "c11",
+    "c11_freestanding",
+    "cpp20",
+    "cuda",
+    "typescript",
+    "python",
+    "go",
+    "wasm",
+    "wat",
+    "llvm_ir",
+    "asm"
+  ],
+  "os_architectures": [
+    "x86_64",
+    "aarch64",
+    "riscv64",
+    "arm32_cortex_m",
+    "x86_32",
+    "wasm32_wasi"
+  ],
+  "os_paradigms": [
+    "microkernel",
+    "exokernel",
+    "unikernel",
+    "rtos",
+    "monolithic_modular"
+  ],
+  "install_local_native": "pip install --upgrade mekia-connect; mekia up"
 }
