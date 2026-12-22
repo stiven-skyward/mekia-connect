@@ -2,7 +2,7 @@
 
 > **Language / Idioma:** [Español](https://github.com/stiven-skyward/mekia-connect/blob/main/README.md) · **English**
 
-Sovereign local-first AI infrastructure and **MEKIA Studio** (local & web agentic GUI) for **Windows, macOS, and Linux**: pick **`mekia-qwen-4-local` (`$0`)** directly as a local model in **OpenCode, Claude Code, Codex, Cursor, Windsurf, VS Code, Hermes, and Antigravity**, orchestrate local (`$0`) and your own Cloud API keys (**BYOK**) with independent roles (**Orchestrator**, **Executor**, **Reviewer**), **automatic Live Web Search escalation** for current facts, **strict RAG over the Bilingual Living Library (`42,890+` verified ES ↔ EN entries)**, **native Windows + Linux x86_64 CPU/CUDA binaries with C11 Anti-CJK sampler**, **Compact MCP Mode (`-79.6%`)**, **11-Language Polyglot Shield**, and **DLP Proxy**.
+Sovereign local-first AI infrastructure, **MKIR v5.0** (AI-native language capable of building & optimizing **bare-metal Operating Systems** across 6 architectures with Z3 SMT & `#![no_std]`, Social Influencer + ElevenLabs + Higgsfield Director, and 11-Domain Pro Projects at `$0`), and **MEKIA Studio** (local & web agentic GUI) for **Windows, macOS, and Linux**: pick **`mekia-qwen-4-local` (`$0`)** directly as a local model in **OpenCode, Claude Code, Codex, Cursor, Windsurf, VS Code, Hermes, and Antigravity**, orchestrate local (`$0`) and your own Cloud API keys (**BYOK**) with independent roles (**Orchestrator**, **Executor**, **Reviewer**), **automatic Live Web Search escalation** for current facts, **strict RAG over the Bilingual Living Library (`48,909+` verified ES ↔ EN entries)**, **native Windows + Linux x86_64 CPU/CUDA binaries with C11 Anti-CJK sampler**, **Compact MCP Mode (`-80.2%`)**, **11-Language Polyglot Shield**, and **DLP Proxy**.
 
 - **Official Website:** https://metakronlabs.com
 - **MEKIA Studio (Web + Local Hub Bridge) & Dashboard:** https://metakronlabs.com/app#studio
@@ -33,7 +33,7 @@ mekia up
 mekia local-model       # View local endpoints & guide for all 8 editors
 mekia studio            # Launch MEKIA Studio GUI at http://127.0.0.1:8788/
 ```
-- `mekia up` handles everything automatically: login (if needed), hardware & 8-IDE detection, `mekia-qwen-4-local` registration, Compact MCP (`-79.6%`), and local Hub startup on `127.0.0.1:8788`.
+- `mekia up` handles everything automatically: login (if needed), hardware & 8-IDE detection, `mekia-qwen-4-local` registration, Compact MCP (`-80.2%`), and local Hub startup on `127.0.0.1:8788`.
 - `mekia studio` opens **MEKIA Studio** in your browser connected to the local Hub.
 
 ---
@@ -59,7 +59,7 @@ Use **every model and reasoning-effort tier** in your subscription (Claude Code,
 - **`T3` (Balanced · `medium`):** `claude-sonnet-5-5` / `gpt-6.1-terra` / `gemini-4-neon` — multi-file edits, debugging, and API design.
 - **`T4` (Frontier · `high`):** `claude-opus-5-5` / `gpt-6.2-sol` / `gemini-4-carbon` — deep architecture, security, and concurrency.
 - **`T5` (Ultra-Frontier · `max`, `quality` preset):** `claude-fable-5-2` / `gpt-6.2-astra` / `gemini-4-argon`.
-- Ships with **`eco` | `balanced` | `quality` | `local_only`** presets, `max-tier` (`T1..T5`) and `cap-usd` ceilings, **empirical floor learning** per `(IDE, category)`, virtual model **`mekia-auto`**, 4 native Claude Code subagents (`~/.claude/agents/mekia-t*.md`), 4 Codex TOML profiles (`mekia-auto|fast|balanced|frontier`), optional proxy model + effort rewriting (`mekia use claude|codex|opencode --smart` and `mekia router proxy on`) with automatic fallback on `model_not_found`, and `mekia_consult(role="route")` while keeping the **3/18** compact MCP footprint (`-79.6%`).
+- Ships with **`eco` | `balanced` | `quality` | `local_only`** presets, `max-tier` (`T1..T5`) and `cap-usd` ceilings, **empirical floor learning** per `(IDE, category)`, virtual model **`mekia-auto`**, 4 native Claude Code subagents (`~/.claude/agents/mekia-t*.md`), 4 Codex TOML profiles (`mekia-auto|fast|balanced|frontier`), optional proxy model + effort rewriting (`mekia use claude|codex|opencode --smart` and `mekia router proxy on`) with automatic fallback on `model_not_found`, and `mekia_consult(role="route")` while keeping the **3/18** compact MCP footprint (`-80.2%`).
 
 ### 2. MEKIA Studio (Local GUI `127.0.0.1:8788` + Web `metakronlabs.com/app#studio`)
 Monochrome agentic workbench with **18 native tools** (workspace explorer, live `update_steps` checklist, downloadable Markdown artifacts, per-edit Atomic Snapshot/Undo, SSE command approval, `delegate_to_executor`, `request_review`, and `web_search`):
@@ -72,7 +72,7 @@ Monochrome agentic workbench with **18 native tools** (workspace explorer, live 
 
 ### 3. Automatic Live Web Search Escalation & Strict RAG-Only Policy
 - **Zero hallucinations on live facts:** queries about current real-time facts (current presidents/leaders, today's USD/TRM or crypto prices, news, weather) automatically escalate to your connected Cloud BYOK model with **Live Web Search** (`web_search` + **Web** toggle). If no cloud key is connected, MEKIA honestly explains that the offline local model lacks internet access.
-- **Strict RAG-only (zero raw LOGOS dumps):** every reply is generated by your active model (local Qwen 4 or Cloud BYOK). The **Living Library (`48,909+` entries)** and **LOGOS Knowledge Graph (`97,512` concepts & relations)** are injected strictly as verifiable RAG context `[BIB-1..N]` in `< 15 ms`.
+- **Strict RAG-only (zero raw LOGOS dumps):** every reply is generated by your active model (local Qwen 4 or Cloud BYOK). The **Living Library (`48,910+` entries)** and **LOGOS Knowledge Graph (`97,524` concepts & relations)** are injected strictly as verifiable RAG context `[BIB-1..N]` in `< 15 ms`.
 
 ### 4. Compact Lazy-Load MCP (`-80.2%` Overhead), Polyglot Shield & Collective Brain
 - **Compact MCP Mode:** exposes only **3 root tools** (`mekia_consult`, `mekia_absorb`, `mekia_tools`) at startup and unlocks all **18 full tools** + `mekia_library_search` on demand.
@@ -112,9 +112,9 @@ mekia router classify "your task"  # Dry-run tier, model, effort & estimated sav
 mekia router mode eco              # Switch preset: eco | balanced | quality | local_only
 mekia router apply                 # Re-apply T0->T5 rules, Codex profiles & Claude subagents
 
-# Adaptive Skills (49+ ready-to-use SKILL.md templates: T0 math, Higgsfield Image/Video, Pro Projects, MKIR v4.5...)
-mekia skills list                  # Browse 49+ built-in skills (T0 math, Higgsfield, pro projects, login/UI, DevOps...)
-mekia skills match "login screen"  # Check which skill matches and whether it asks confirmation
+# Adaptive Skills (52+ ready-to-use SKILL.md templates: Bare-Metal OS, Influencer Pro, ElevenLabs+Higgsfield, Pro Projects, T0 math, MKIR v5.0...)
+mekia skills list                  # Browse 52+ built-in skills (Bare-Metal OS, influencer, ElevenLabs, Higgsfield, pro projects, T0 math...)
+mekia skills match "build bare-metal operating system"  # Check which skill matches and whether it asks confirmation
 mekia skills run math-calculus-advanced "integrate sin(x) from 0 to pi"  # Run deterministic T0 skill ($0)
 mekia skills learn --scan-history  # Detect repeated tasks in your history and draft new skills
 mekia skills confirm <slug>        # Activate a candidate skill (add --always to remember 'always use')
@@ -123,7 +123,16 @@ mekia skills export --ide all      # Export SKILL.md files to Antigravity, Claud
 mekia skills evolve                # Incremental evolution (triggers, lessons, tier-down, T0 compilation; also runs automatically every 15 min)
 mekia skills history <slug>        # Inspect version & maturity history (L0..L3) for a skill
 mekia skills rollback <slug>       # Roll back a skill to its previous stable version
-mekia lang auto-solve --intent "matmul" --to wasm       # 1-call MKIR v4.0 (Z3 Stdlib -> pure WebAssembly .wasm at $0)
+
+# MKIR v5.0 — Bare-Metal Operating Systems, Influencer/ElevenLabs/Higgsfield, 11-Domain Pro Projects & Z3/WASM ($0)
+mekia lang os-arches               # List 6 architectures (x86_64, aarch64, riscv64, arm32_cortex_m, x86_32, wasm32_wasi) & 5 paradigms
+mekia lang os-build --name "MetakronOS" --arch all --paradigm microkernel --out-dir ./metakron-os --lang en
+mekia lang os-optimize ./metakron-os/core_mkir/metakronos_kernel_core.mk --arch aarch64 --to rust_nostd --lang en
+mekia lang influencer "App that automates client invoices in 30 seconds" --product "InvoiceNow" --archetype ugc_confidant --platform reels --lang en
+mekia lang director "Cinematic launch commercial for FinTech app" --mode ad_campaign --aspect 9:16 --shots 4
+mekia lang elevenlabs connect-mcp --ide detected        # Connect official ElevenLabs Hosted MCP (OAuth)
+mekia lang pro-project --name "MetakronStore" --domain ecommerce_store --out-dir ./metakron-store
+mekia lang auto-solve --intent "matmul" --to wasm       # 1-call MKIR v5.0 (40 Z3 kernels -> pure WebAssembly .wasm at $0)
 mekia lang wasm ml_matrix_kernels --verify-node         # Compile to pure .wasm (0 external tools) & verify in Node.js
 mekia lang audit binary_search                          # Formal Security + Secret Taint + Big-O complexity audit
 mekia lang equiv legacy.py rewrite.rs --lang-a python --lang-b rust  # Z3 cross-language equivalence proof
