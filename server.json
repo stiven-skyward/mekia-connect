@@ -3,7 +3,7 @@
   "name": "com.metakronlabs/mekia",
   "title": "MEKIA Connect & Studio",
   "description": "MEKIA Studio + MKIR v5.0 (Bare-Metal OS/Z3), MCP (-80.2%), 48K+ RAG & 11L shield",
-  "version": "1.4.0-alpha.27",
+  "version": "1.4.0-alpha.28",
   "websiteUrl": "https://metakronlabs.com",
   "repository": {
     "url": "https://github.com/stiven-skyward/mekia-connect",
