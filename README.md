@@ -2,7 +2,7 @@
 
 > **Idioma / Language:** **Español** · [English](https://github.com/stiven-skyward/mekia-connect/blob/main/README.en.md)
 
-Infraestructura local-híbrida de IA soberana y **MEKIA Studio** (interfaz gráfica agéntica local y web) para **Windows, macOS y Linux**: elige **`mekia-qwen-4-local` (`$0`)** como modelo local directamente en **OpenCode, Claude Code, Codex, Cursor, Windsurf, VS Code, Hermes y Antigravity**, orquesta tus modelos locales (`$0`) y tus propias claves de nube (**BYOK**) con roles independientes (**Orquestador**, **Ejecutor**, **Revisor**), **escalación automática a Búsqueda Web en vivo** para datos actuales, **Biblioteca Viva RAG estricta (`48,909+` fichas verificadas ES ↔ EN)**, **binarios nativos Windows + Linux x86_64 CPU/CUDA con sampler C11 Anti-CJK**, **Modo MCP Compacto (`-79.6%`)**, **Escudo Políglota (11 lenguajes)** y **Proxy DLP**.
+Infraestructura local-híbrida de IA soberana, **MKIR v5.0** (lenguaje IA capaz de crear y optimizar **Sistemas Operativos bare-metal** en 6 arquitecturas con Z3 SMT y `#![no_std]`, Director Influencer + ElevenLabs + Higgsfield y Proyectos Pro en 11 dominios a `$0`) y **MEKIA Studio** (interfaz gráfica agéntica local y web) para **Windows, macOS y Linux**: elige **`mekia-qwen-4-local` (`$0`)** como modelo local directamente en **OpenCode, Claude Code, Codex, Cursor, Windsurf, VS Code, Hermes y Antigravity**, orquesta tus modelos locales (`$0`) y tus propias claves de nube (**BYOK**) con roles independientes (**Orquestador**, **Ejecutor**, **Revisor**), **escalación automática a Búsqueda Web en vivo** para datos actuales, **Biblioteca Viva RAG estricta (`48,910+` fichas verificadas ES ↔ EN)**, **binarios nativos Windows + Linux x86_64 CPU/CUDA con sampler C11 Anti-CJK**, **Modo MCP Compacto (`-80.2%`)**, **Escudo Políglota (11 lenguajes)** y **Proxy DLP**.
 
 - **Web oficial:** https://metakronlabs.com
 - **MEKIA Studio (Web + Puente Local) y Dashboard:** https://metakronlabs.com/app#studio
@@ -32,7 +32,7 @@ pip install --upgrade mekia-connect
 mekia up
 mekia studio
 ```
-- `mekia up` realiza login (si falta), auto-diagnóstico de hardware y de los 8 IDEs, activa MCP Compacto (`-79.6%`), inicia el Hub local en `127.0.0.1:8788` y verifica la conexión en vivo.
+- `mekia up` realiza login (si falta), auto-diagnóstico de hardware y de los 8 IDEs, activa MCP Compacto (`-80.2%`), inicia el Hub local en `127.0.0.1:8788` y verifica la conexión en vivo.
 - `mekia studio` abre **MEKIA Studio** en tu navegador conectado al Hub local.
 
 ---
@@ -50,7 +50,7 @@ Workbench agéntico monocromático con **18 herramientas nativas** (explorador d
 
 ### 2. Escalación Automática a Búsqueda Web y Política RAG Estricta
 - **Datos actuales sin alucinaciones:** preguntas sobre hechos en tiempo real (presidente actual, precio del dólar/TRM hoy, criptomonedas, noticias, clima) escalan automáticamente al modelo de nube BYOK con **Búsqueda Web en vivo** (`web_search` + interruptor **Web**). Si no hay clave de nube conectada, MEKIA avisa honestamente que el modelo local offline no cuenta con acceso a internet.
-- **RAG estricto (cero volcados crudos de LOGOS):** todas las respuestas las genera tu modelo activo (Qwen 4 local o BYOK de nube). La **Biblioteca Viva (`48,909+` fichas)** y el **Grafo LOGOS (`97,512` conceptos y relaciones)** se inyectan únicamente como contexto RAG verificable `[BIB-1..N]` en `< 15 ms`.
+- **RAG estricto (cero volcados crudos de LOGOS):** todas las respuestas las genera tu modelo activo (Qwen 4 local o BYOK de nube). La **Biblioteca Viva (`48,910+` fichas)** y el **Grafo LOGOS (`97,524` conceptos y relaciones)** se inyectan únicamente como contexto RAG verificable `[BIB-1..N]` en `< 15 ms`.
 
 ### 3. Enrutador Inteligente Multi-Nivel (`T0 → T5`, `mekia-auto` y Esfuerzo Adaptativo)
 Aprovecha **todos los modelos y niveles de esfuerzo** de tu suscripción (Claude Code, Codex, Cursor, Antigravity, OpenCode, VS Code, Windsurf, Hermes y BYOK) empezando por la opción más barata capaz y escalando **un solo peldaño a la vez** cuando la verificación determinista detecta un fallo o sube la complejidad:
@@ -60,7 +60,7 @@ Aprovecha **todos los modelos y niveles de esfuerzo** de tu suscripción (Claude
 - **`T3` (Balanceado · `medium`):** `claude-sonnet-5-5` / `gpt-6.1-terra` / `gemini-4-neon` — multi-archivo, debugging y diseño API.
 - **`T4` (Frontera · `high`):** `claude-opus-5-5` / `gpt-6.2-sol` / `gemini-4-carbon` — arquitectura profunda, seguridad y concurrencia crítica.
 - **`T5` (Ultra-Frontera · `max`, preset `quality`):** `claude-fable-5-2` / `gpt-6.2-astra` / `gemini-4-argon`.
-- Incluye presets **`eco` | `balanced` | `quality` | `local_only`**, techo configurable (`--max-tier T1..T5`), tope de costo por turno (`cap-usd`), **aprendizaje empírico de suelos** por `(IDE, categoría)`, modelo virtual **`mekia-auto`**, 4 subagentes nativos para Claude Code (`~/.claude/agents/mekia-t*.md`), 4 perfiles TOML para Codex (`mekia-auto|fast|balanced|frontier`), reescritura opcional de modelo + esfuerzo en el proxy (`mekia use claude|codex|opencode --smart` y `mekia router proxy on`) con fallback automático ante `model_not_found`, y `mekia_consult(role="route")` manteniendo **3/18** herramientas MCP compactas (`-79.6%`).
+- Incluye presets **`eco` | `balanced` | `quality` | `local_only`**, techo configurable (`--max-tier T1..T5`), tope de costo por turno (`cap-usd`), **aprendizaje empírico de suelos** por `(IDE, categoría)`, modelo virtual **`mekia-auto`**, 4 subagentes nativos para Claude Code (`~/.claude/agents/mekia-t*.md`), 4 perfiles TOML para Codex (`mekia-auto|fast|balanced|frontier`), reescritura opcional de modelo + esfuerzo en el proxy (`mekia use claude|codex|opencode --smart` y `mekia router proxy on`) con fallback automático ante `model_not_found`, y `mekia_consult(role="route")` manteniendo **3/18** herramientas MCP compactas (`-80.2%`).
 
 ### 4. Modelo Local Seleccionable `mekia-qwen-4-local` en Cualquier Editor (`.mkia v2`, C11 Anti-CJK)
 - Elige **`mekia-qwen-4-local`** (Qwen 4 local a `$0`) directamente en tu editor favorito a través de las APIs locales **OpenAI (`/v1/chat/completions`, `/v1/models`)**, **OpenAI Responses (`/v1/responses`)**, **Anthropic (`/v1/messages`, `/v1/messages/count_tokens`)** y descubrimiento Ollama (`/api/tags`):
@@ -115,9 +115,9 @@ mekia router classify "tu tarea"   # Simular clasificacion, modelo, esfuerzo y a
 mekia router mode eco              # Cambiar preset: eco | balanced | quality | local_only
 mekia router apply                 # Re-aplicar reglas T0->T5, perfiles Codex y subagentes Claude
 
-# Skills Adaptativas (49+ skills SKILL.md listas: matemáticas T0, Higgsfield Imagen/Video, Proyectos Pro, MKIR v4.5...)
-mekia skills list                  # Ver las 49+ skills integradas (matemáticas T0, Higgsfield, proyectos pro, login/UI, DevOps...)
-mekia skills match "crear login"   # Comprobar qué skill encaja y si pide confirmación
+# Skills Adaptativas (52+ skills SKILL.md listas: OS Bare-Metal, Influencer Pro, ElevenLabs+Higgsfield, Proyectos Pro, matemáticas T0, MKIR v5.0...)
+mekia skills list                  # Ver las 52+ skills integradas (OS bare-metal, influencer, ElevenLabs, Higgsfield, proyectos pro, matemáticas T0...)
+mekia skills match "crear sistema operativo bare-metal"   # Comprobar qué skill encaja y si pide confirmación
 mekia skills run math-calculus-advanced "integral de 0 a pi de sin(x)"   # Ejecutar skill determinista T0 ($0)
 mekia skills learn --scan-history  # Detectar tareas repetitivas en tu historial y proponer nuevas skills
 mekia skills confirm <slug>        # Activar una skill candidata (añade --always para recordar 'siempre usar')
@@ -125,7 +125,17 @@ mekia skills import-github <url>   # Importar SKILL.md desde GitHub (solo GET, s
 mekia skills export --ide all      # Exportar SKILL.md a Antigravity, Claude Code, Codex, Cursor, OpenCode, Windsurf y VS Code
 mekia skills evolve                # Evolución incremental (triggers, lecciones, bajada de tier, compilación T0; también corre automático cada 15 min)
 mekia skills history <slug>        # Ver historial de versiones y madurez (L0..L3) de una skill
-mekia lang auto-solve --intent "matmul" --to wasm       # 1 llamada MKIR v4.0 (Stdlib Z3 -> WebAssembly .wasm a $0)
+mekia skills rollback <slug>       # Revertir una skill a su versión estable anterior
+
+# MKIR v5.0 — Sistemas Operativos Bare-Metal, Influencer/ElevenLabs/Higgsfield, Proyectos Pro (11 dominios) y Z3/WASM ($0)
+mekia lang os-arches               # Ver las 6 arquitecturas (x86_64, aarch64, riscv64, arm32_cortex_m, x86_32, wasm32_wasi) y 5 paradigmas
+mekia lang os-build --name "MetakronOS" --arch all --paradigm microkernel --out-dir ./metakron-os
+mekia lang os-optimize ./metakron-os/core_mkir/metakronos_kernel_core.mk --arch aarch64 --to rust_nostd
+mekia lang influencer "App que automatiza facturas en 30 segundos" --product "FacturaYa" --archetype ugc_confidant --platform reels
+mekia lang director "Comercial cinematográfico para app FinTech" --mode ad_campaign --aspect 9:16 --shots 4
+mekia lang elevenlabs connect-mcp --ide detected        # Conectar servidor MCP Alojado oficial de ElevenLabs (OAuth)
+mekia lang pro-project --name "MetakronStore" --domain ecommerce_store --out-dir ./metakron-store
+mekia lang auto-solve --intent "matmul" --to wasm       # 1 llamada MKIR v5.0 (40 kernels Z3 -> WebAssembly .wasm a $0)
 mekia lang wasm ml_matrix_kernels --verify-node         # Compila a .wasm puro (0 dependencias) y ejecuta en Node.js
 mekia lang audit binary_search                          # Auditoría formal Seguridad + Flujo de Secretos + Big-O
 mekia lang equiv legacy.py rewrite.rs --lang-a python --lang-b rust  # Prueba Z3 de equivalencia entre lenguajes
@@ -134,7 +144,6 @@ mekia lang eval ml_matrix_kernels matmul_cell --args '[[1,2,3,4],[5,6,7,8],2,2,2
 mekia lang scaffold parallel_simd_dot --framework mcp_server --to rust --out-dir ./mi_mcp  # Micro-proyecto verificado
 mekia lang bridge parallel_simd_dot --to cloudflare_worker  # 8 puentes: FastAPI/Cloudflare/NextJS/MCP/Express/PyO3/CLI
 mekia lang bench parallel_simd_dot par_dot --n 1000000 --gpu  # Benchmark CPU multihilo AVX-512 (> OpenBLAS) + CUDA
-mekia skills rollback <slug>       # Revertir una skill a su versión estable anterior
 mekia local-model                  # Ver endpoints, estado y guía para usar mekia-qwen-4-local en los 8 IDEs
 mekia local-model enable claude    # Fijar mekia-qwen-4-local de forma permanente en ~/.claude/settings.json
 mekia studio                       # Abrir MEKIA Studio GUI en http://127.0.0.1:8788/
